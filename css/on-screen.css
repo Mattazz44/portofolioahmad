@@ -1,0 +1,847 @@
+/* ==========================================================================
+   ON SCREEN — MATCHED 1:1 TO OFF SCREEN EDITORIAL ARCHITECTURE
+   (landonorris.com/off-track × 90s X-Men Cyclops Uniform)
+   - Loads after styles.css + off-screen.css
+   - ZERO section-level z-index blocking so global #active-bg-canvas (z-index: 1)
+     glides continuously over EVERY Light (#F4F6FA) & Dark (#0A1428) section!
+   - Clear discipline separation:
+       00 // Archival Light Spine: ONSCREEN Masthead + 8-Work Flipbook + Marquee + Manifesto
+       01 // GitHub Engineering (Dark Showcase — 8 Real Running App Builds)
+       02 // Figma UI/UX Design Systems (Light Editorial Alternating Spreads — 4 Systems)
+       03 // Competitions, Hackathons & Verified Credentials (Dark Architectural Ledger + 2x2 Vault)
+       04 // 7-Card Symmetrical Fanned Showcase Deck + Concave Gold Glow
+       05 // Visor-Gold Framed Sculpted Dark Footer + 3D Interactive SVG Cyclops Visor
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  width: 100%;
+  overflow-x: clip;
+}
+
+main,
+main > section,
+main > div {
+  width: 100%;
+  max-width: 100%;
+}
+
+#github-projects,
+#figma-designs,
+#honors-hall {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Chapter Jump Chips under Hero Bio */
+.on-chapter-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.on-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-on-light-strong);
+  background-color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-on-light);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-smooth);
+}
+
+.on-jump-chip:hover {
+  border-color: var(--accent-ruby);
+  background-color: var(--canvas-dark);
+  color: var(--accent-gold);
+  transform: translateY(-2px);
+}
+
+.on-jump-chip .num {
+  color: #BE123C;
+}
+
+.on-jump-chip:hover .num {
+  color: var(--accent-gold);
+}
+
+/* ==========================================================================
+   PART 01: GITHUB ENGINEERING SHOWCASE (#0A1428 DARK — ACTIVE BG VISIBLE!)
+   ========================================================================== */
+.on-github-section {
+  position: relative;
+  padding: clamp(5.25rem, 9vw, 8.25rem) 0 clamp(5.75rem, 9.5vw, 8.75rem);
+  background-color: var(--canvas-dark);
+  color: var(--ink-on-dark);
+}
+
+.on-preview-zoom-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.on-preview-zoom-hint {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 5px;
+  background: rgba(10, 20, 40, 0.92);
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.26s var(--ease-out-expo);
+}
+
+.build-card:hover .on-preview-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   PART 02: FIGMA UI/UX DESIGN SYSTEMS (#F4F6FA LIGHT — ACTIVE BG VISIBLE!)
+   ========================================================================== */
+.on-figma-section {
+  position: relative;
+  padding: clamp(5.5rem, 9.5vw, 8.5rem) 0;
+  background-color: var(--canvas-light);
+  color: var(--ink-on-light);
+}
+
+.on-figma-header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.on-figma-lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink-on-light-secondary);
+}
+
+.on-figma-list {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.on-figma-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(1.75rem, 4.5vw, 4.25rem);
+  align-items: center;
+  padding: clamp(2.5rem, 4.8vw, 4rem) 0;
+  border-top: 1px solid var(--border-on-light);
+}
+
+.on-figma-spread:last-child {
+  border-bottom: 1px solid var(--border-on-light);
+}
+
+.on-figma-spread--reverse {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+
+.on-figma-spread--reverse .on-figma-visual {
+  order: 2;
+}
+
+.on-figma-spread--reverse .on-figma-story {
+  order: 1;
+}
+
+.on-figma-visual {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--canvas-dark);
+  border: 1px solid var(--border-on-light-strong);
+  aspect-ratio: 16 / 10;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease;
+}
+
+.on-figma-visual:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-ruby);
+}
+
+.on-figma-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.on-figma-visual:hover img {
+  transform: scale(1.035);
+}
+
+.on-figma-visual:hover .on-preview-zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.on-figma-story {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.on-figma-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-on-light-muted);
+}
+
+.on-figma-idx {
+  color: #BE123C;
+}
+
+.on-figma-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink-on-light);
+}
+
+.on-figma-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--ink-on-light-secondary);
+}
+
+.on-figma-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.on-figma-tags li {
+  padding: 0.28rem 0.65rem;
+  border-radius: 5px;
+  background-color: rgba(10, 20, 40, 0.055);
+  border: 1px solid var(--border-on-light);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-on-light);
+}
+
+.on-figma-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.35rem;
+}
+
+.on-figma-actions .optic-copy-btn {
+  background-color: #FFFFFF;
+  color: var(--ink-on-light);
+  border-color: var(--border-on-light-strong);
+}
+
+.on-figma-actions .optic-copy-btn:hover {
+  border-color: #BE123C;
+  color: #BE123C;
+}
+
+/* ==========================================================================
+   PART 03: COMPETITIONS, HACKATHONS & CERTIFICATIONS (#0A1428 DARK PODIUM)
+   Active Topographic Canvas (#active-bg-canvas z-index:1) Glides Cleanly!
+   ========================================================================== */
+.on-honors-section {
+  position: relative;
+  padding: clamp(5.5rem, 9.5vw, 8.5rem) 0;
+  background-color: #090D16;
+  color: var(--ink-on-dark);
+}
+
+.on-honors-subhead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: clamp(3rem, 5.5vw, 4.5rem) 0 1.5rem;
+}
+
+.on-honors-subhead h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.on-honors-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.on-honor-filter-btn {
+  min-height: 36px;
+  padding: 0 0.82rem;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(17, 30, 56, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.on-honor-filter-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--ink-on-dark);
+}
+
+.on-honor-filter-btn.is-active {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--canvas-dark);
+}
+
+.on-honors-subhead-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-muted);
+}
+
+/* Architectural Swiss Competition Ledger */
+.on-awards-ledger {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.on-award-row {
+  display: grid;
+  grid-template-columns: 58px minmax(150px, 210px) minmax(0, 1fr) auto;
+  gap: 1rem clamp(1.25rem, 3vw, 2.75rem);
+  align-items: start;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem) 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.25s ease, padding-inline 0.28s var(--ease-out-expo);
+}
+
+@media (hover: hover) {
+  .on-award-row:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    padding-inline: 1rem;
+  }
+}
+
+.on-award-idx {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #F43F5E;
+  padding-top: 0.2rem;
+}
+
+.on-award-rank-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.on-rank-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.on-rank-badge--gold {
+  background-color: var(--accent-gold);
+  color: var(--canvas-dark);
+}
+
+.on-rank-badge--ruby {
+  background-color: rgba(244, 63, 94, 0.16);
+  border: 1px solid #F43F5E;
+  color: #FDA4AF;
+}
+
+.on-rank-badge--outline {
+  background-color: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: var(--accent-gold);
+}
+
+.on-rank-badge--slate {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--ink-on-dark-secondary);
+}
+
+.on-award-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-on-dark-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.on-award-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.on-award-title {
+  margin: 0;
+  font-size: clamp(1.12rem, 1.55vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink-on-dark);
+}
+
+.on-award-issuer {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-gold);
+  letter-spacing: 0.04em;
+}
+
+.on-award-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-on-dark-secondary);
+  max-width: 66ch;
+}
+
+.on-award-link {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(17, 30, 56, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.on-award-link:hover {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--canvas-dark);
+}
+
+/* 2x2 Verified Certifications Crosshair Grid */
+.on-certs-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.on-cert-cell {
+  position: relative;
+  padding: clamp(1.75rem, 2.6vw, 2.35rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: background-color 0.25s ease;
+}
+
+.on-cert-cell:nth-of-type(odd) {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding-left: 0;
+}
+
+.on-cert-cell:nth-of-type(even) {
+  padding-right: 0;
+}
+
+.on-cert-cell:nth-of-type(1),
+.on-cert-cell:nth-of-type(2) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.on-cert-cell:hover {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+
+.on-cert-reticle {
+  position: absolute;
+  right: -4.5px;
+  bottom: -4.5px;
+  width: 8px;
+  height: 8px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.72));
+}
+
+.on-cert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.on-cert-issuer {
+  color: var(--accent-gold);
+  font-weight: 700;
+}
+
+.on-cert-period {
+  color: var(--ink-on-dark-muted);
+}
+
+.on-cert-title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--ink-on-dark);
+}
+
+.on-cert-desc {
+  margin: 0.45rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--ink-on-dark-secondary);
+}
+
+.on-cert-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-on-dark-muted);
+}
+
+.on-cert-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 0.7rem;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  background-color: rgba(244, 63, 94, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FDA4AF;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.on-cert-copy-btn:hover {
+  background-color: #F43F5E;
+  border-color: #F43F5E;
+  color: #FFFFFF;
+}
+
+/* Volunteering Strip */
+.on-volunteer-bar {
+  position: relative;
+  z-index: 2;
+  margin-top: 2rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 14px;
+  background-color: rgba(17, 30, 56, 0.62);
+  border: 1px solid rgba(250, 204, 21, 0.24);
+  display: grid;
+  grid-template-columns: minmax(180px, 0.34fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+.on-volunteer-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.on-volunteer-label span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.on-volunteer-label strong {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink-on-dark);
+}
+
+.on-volunteer-bar p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-on-dark-secondary);
+}
+
+/* Lightbox Links Row */
+.on-lb-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.on-lb-links a {
+  flex: 1 1 130px;
+}
+
+/* ==========================================================================
+   PART 04 OVERRIDE: 7-CARD FANNED DECK IN TRUE 16:10 LANDSCAPE ASPECT RATIO
+   Preserves 100% of every UI/UX screenshot without portrait side-cropping!
+   ========================================================================== */
+#on-showcase-fan .os-fan-7 {
+  min-height: clamp(220px, 23vw, 310px);
+  margin: clamp(2.25rem, 4.2vw, 3.5rem) 0 clamp(2.25rem, 4vw, 3.25rem);
+}
+
+#on-showcase-fan .os-fan-card {
+  width: clamp(175px, 20.5vw, 310px);
+  aspect-ratio: 16 / 10;
+  margin-inline: clamp(-5.2rem, -4.5vw, -2.2rem);
+  border-radius: clamp(12px, 1.4vw, 20px);
+  border-width: 2.5px;
+  background-color: var(--canvas-dark);
+}
+
+#on-showcase-fan .os-fan-card[data-fan="-3"] { --ang: -14deg; --drop: 46px; z-index: 1; }
+#on-showcase-fan .os-fan-card[data-fan="-2"] { --ang: -9deg;  --drop: 22px; z-index: 2; }
+#on-showcase-fan .os-fan-card[data-fan="-1"] { --ang: -4.5deg; --drop: 6px; z-index: 3; }
+#on-showcase-fan .os-fan-card[data-fan="0"]  { --ang: 0deg;   --drop: 0px;  z-index: 4; }
+#on-showcase-fan .os-fan-card[data-fan="1"]  { --ang: 4.5deg; --drop: 6px;  z-index: 3; }
+#on-showcase-fan .os-fan-card[data-fan="2"]  { --ang: 9deg;   --drop: 22px; z-index: 2; }
+#on-showcase-fan .os-fan-card[data-fan="3"]  { --ang: 14deg;  --drop: 46px; z-index: 1; }
+
+#on-showcase-fan .os-fan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: var(--canvas-dark);
+}
+
+#on-showcase-fan .os-fan-card:hover,
+#on-showcase-fan .os-fan-card:focus-visible {
+  z-index: 15;
+  outline: 2px solid var(--accent-ruby);
+  transform: translateY(calc(var(--drop) - 24px)) rotate(0deg) scale(1.14);
+}
+
+#on-showcase-fan .os-fan-card:hover img {
+  transform: scale(1);
+}
+
+@media (max-width: 900px) and (min-width: 768px) {
+  #on-showcase-fan .os-fan-card[data-fan="-3"],
+  #on-showcase-fan .os-fan-card[data-fan="3"] {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  #on-showcase-fan .os-fan-7 {
+    justify-content: flex-start;
+    width: calc(100% + var(--gutter) * 2);
+    margin: 1.45rem calc(var(--gutter) * -1) 1.65rem;
+    padding: 0.65rem var(--gutter) 1.25rem;
+    gap: 0.85rem;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  #on-showcase-fan .os-fan-7::-webkit-scrollbar {
+    display: none;
+  }
+
+  #on-showcase-fan .os-fan-card {
+    display: block !important;
+    flex: 0 0 auto;
+    width: min(82vw, 315px);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-inline: 0 !important;
+    transform: none !important;
+    scroll-snap-align: center;
+    border-radius: 14px;
+    border-width: 2px;
+  }
+
+  #on-showcase-fan .os-fan-card:hover,
+  #on-showcase-fan .os-fan-card:focus-visible {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .on-figma-header,
+  .on-figma-spread,
+  .on-figma-spread--reverse,
+  .on-volunteer-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .on-figma-spread--reverse .on-figma-visual,
+  .on-figma-spread--reverse .on-figma-story {
+    order: initial;
+  }
+
+  .on-award-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .on-award-rank-col {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .on-award-body {
+    grid-column: 1 / -1;
+  }
+
+  .on-award-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .on-chapter-jumps {
+    gap: 0.45rem;
+  }
+
+  .on-jump-chip {
+    min-height: 42px;
+    padding: 0.42rem 0.72rem;
+    font-size: 0.66rem;
+  }
+
+  .on-figma-actions .btn-gold,
+  .on-figma-actions .optic-copy-btn {
+    flex: 1 1 140px;
+  }
+
+  .on-certs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .on-cert-reticle {
+    display: none;
+  }
+
+  .on-cert-cell {
+    padding: 1.5rem 0;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .on-cert-cell:last-of-type {
+    border-bottom: none;
+  }
+
+  .on-volunteer-bar {
+    padding: 1.15rem 1.2rem;
+  }
+}

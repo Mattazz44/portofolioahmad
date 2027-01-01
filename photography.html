@@ -1,1860 +1,1163 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1428" />
   <meta name="description"
-    content="PIXEL VIEWFINDER // Visual Archive and 35mm Photography by Ahmad Fauzi Hasbi Nasution based in Bogor, Indonesia." />
-  <title>Ahmad Fauzi Photography Portofolio</title>
+    content="Off Screen: FIA APRC rally photography, Lake Toba landscapes, and Medan street photos by Ahmad Fauzi Hasbi Nasution." />
+  <title>Off Screen | Motorsport &amp; Travel Photography | Ahmad Fauzi</title>
+
+  <!-- 90s X-Men Cyclops AF Emblem Favicon -->
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230D0D0D'/%3E%3Crect x='2' y='4' width='12' height='9' fill='%239EF01A'/%3E%3Crect x='5' y='2' width='6' height='2' fill='%23FFD60A'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23081C15'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23FF006E'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1428'/%3E%3Cpath d='M5.5 23.5L11.5 8.5H15L20 23.5H16.8L15.7 20H10.1L8.9 23.5H5.5ZM11 17.2H14.8L12.9 11.7L11 17.2ZM19.5 8.5H27.5V11.3H22.6V14.7H26.6V17.4H22.6V23.5H19.5V8.5Z' fill='%23FACC15'/%3E%3Crect x='6' y='26' width='20' height='2.5' rx='1.25' fill='%23EF4444'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&family=Space+Mono:wght@400;700&display=swap"
     rel="stylesheet" />
 
-  <style>
-    :root {
-      --void: #0d0d0d;
-      --surface: #151515;
-      --surface-alt: #1c1c1c;
-      --ink: #f5f5f5;
-      --ink-muted: #b8c4d4;
-      --crt-lime: #9ef01a;
-      --crt-dark: #09150c;
-      --accent-magenta: #d1005b;
-      --accent-magenta-bright: #ff006e;
-      --accent-gold: #ffd60a;
-      --accent-cyan: #7cc6fe;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--void);
-      color: var(--ink);
-      font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      overflow-x: hidden;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    a[href],
-    button {
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent-gold);
-      outline-offset: 3px;
-      box-shadow: 0 0 0 5px #0d0d0d;
-    }
-
-    .font-pixel-display {
-      font-family: "Press Start 2P", monospace;
-    }
-
-    .font-pixel-ui {
-      font-family: "Silkscreen", monospace;
-    }
-
-    .font-mono-body {
-      font-family: "Space Mono", ui-monospace, monospace;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: -120px;
-      left: 16px;
-      z-index: 200;
-      background: var(--accent-gold);
-      color: #0d0d0d;
-      border: 3px solid #0d0d0d;
-      padding: 10px 16px;
-      font-family: "Silkscreen", monospace;
-      font-size: 0.875rem;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 4px 4px 0 #000000;
-    }
-
-    .skip-link:focus {
-      top: 16px;
-    }
-
-    /* Tactile Arcade Buttons */
-    .pixel-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      min-height: 44px;
-      padding: 0.6rem 1.05rem;
-      border: 3px solid #000000;
-      box-shadow: 4px 4px 0px #000000;
-      font-family: "Silkscreen", monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 120ms ease, color 120ms ease;
-    }
-
-    .pixel-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px #000000;
-    }
-
-    .pixel-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #000000;
-    }
-
-    .pixel-btn-mini {
-      min-height: 36px;
-      padding: 0.3rem 0.75rem;
-      border-width: 2px;
-      box-shadow: 2px 2px 0px #000000;
-      font-size: 0.7rem;
-    }
-
-    /* Native color helpers preventing unstyled flash prior to Tailwind CDN compilation */
-    .btn-gold {
-      background-color: #ffd60a;
-      color: #0d0d0d;
-      border-color: #000000;
-    }
-
-    .btn-pink {
-      background-color: #d1005b;
-      color: #ffffff;
-      border-color: #000000;
-    }
-
-    .btn-slate {
-      background-color: #1c1c1c;
-      color: #e5e7eb;
-      border-color: #4b5563;
-    }
-
-    .btn-dark {
-      background-color: #0d0d0d;
-      color: #ffd60a;
-      border-color: #ffffff;
-    }
-
-    .top-nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    /* Camera LCD Bezel & Scanline Overlay */
-    .camera-lcd-header {
-      position: relative;
-      background: linear-gradient(180deg, #0d1d11 0%, #09140c 100%);
-      border: 4px solid var(--crt-lime);
-      box-shadow: 8px 8px 0px var(--accent-magenta-bright);
-      overflow: hidden;
-    }
-
-    .camera-lcd-header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(to bottom,
-          rgba(158, 240, 26, 0.04) 0px,
-          rgba(158, 240, 26, 0.04) 2px,
-          transparent 2px,
-          transparent 5px);
-      z-index: 1;
-    }
-
-    .rec-indicator-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      background-color: #ff006e;
-      border: 2px solid #000000;
-      box-shadow: 0 0 8px rgba(255, 0, 110, 0.85);
-      animation: recBlink 1.1s steps(2, start) infinite;
-    }
-
-    @keyframes recBlink {
-
-      0%,
-      55% {
-        opacity: 1;
-      }
-
-      56%,
-      100% {
-        opacity: 0.25;
-      }
-    }
-
-    /* Pixel Starfield Background */
-    .starfield-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .star-twinkle {
-      animation: starPulse 3.2s steps(2, start) infinite;
-    }
-
-    .star-twinkle-alt {
-      animation: starPulse 2.4s steps(2, start) infinite reverse;
-    }
-
-    @keyframes starPulse {
-
-      0%,
-      100% {
-        opacity: 0.95;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 0.35;
-        transform: scale(0.8);
-      }
-    }
-
-    /* Camera Film-Frame Card & Viewfinder Crosshairs [ + ] */
-    .film-card {
-      position: relative;
-      border: 4px solid #ffffff;
-      background-color: var(--surface);
-      box-shadow: 6px 6px 0px #000000;
-      transition: transform 150ms steps(3), box-shadow 150ms steps(3), border-color 150ms ease;
-    }
-
-    .film-card:hover,
-    .film-card:focus-within {
-      transform: translateY(-5px);
-      border-color: var(--crt-lime);
-      box-shadow: 7px 7px 0px var(--accent-magenta-bright);
-    }
-
-    .film-trigger {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      text-align: left;
-    }
-
-    .film-viewport {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background-color: #08120b;
-      background-image:
-        linear-gradient(to right, rgba(158, 240, 26, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(158, 240, 26, 0.06) 1px, transparent 1px);
-      background-size: 20px 20px;
-      border-bottom: 3px solid #000000;
-      overflow: hidden;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-
-    @media (min-width: 768px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .gallery-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .photo-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transition: opacity 220ms ease, transform 240ms ease;
-      z-index: 2;
-    }
-
-    .photo-img.is-loaded {
-      opacity: 1;
-    }
-
-    .film-card:hover .photo-img.is-loaded {
-      transform: scale(1.03);
-    }
-
-    /* Retro Camera Slot Placeholder (Displayed seamlessly when local file isn't added yet) */
-    .slot-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      padding: 1rem;
-      text-align: center;
-      z-index: 1;
-    }
-
-    /* Four Camera Viewfinder Crosshairs [ + ] on Card Hover / Focus */
-    .vf-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .vf-corner {
-      position: absolute;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Silkscreen", monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      line-height: 1;
-      color: #9ef01a;
-      background-color: rgba(8, 22, 12, 0.9);
-      border: 2px solid var(--crt-lime);
-      padding: 2px 5px;
-      box-shadow: 2px 2px 0 #000000, 0 0 8px rgba(158, 240, 26, 0.55);
-      opacity: 0;
-      transition: opacity 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .vf-tl {
-      top: 10px;
-      left: 10px;
-      transform: translate(-10px, -10px) scale(1.15);
-    }
-
-    .vf-tr {
-      top: 10px;
-      right: 10px;
-      transform: translate(10px, -10px) scale(1.15);
-    }
-
-    .vf-bl {
-      bottom: 10px;
-      left: 10px;
-      transform: translate(-10px, 10px) scale(1.15);
-    }
-
-    .vf-br {
-      bottom: 10px;
-      right: 10px;
-      transform: translate(10px, 10px) scale(1.15);
-    }
-
-    .vf-center-reticle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      font-family: "Silkscreen", monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1;
-      color: #9ef01a;
-      border: 2px solid #9ef01a;
-      background-color: rgba(8, 22, 12, 0.78);
-      padding: 4px 8px;
-      box-shadow: 0 0 12px rgba(158, 240, 26, 0.7), 2px 2px 0 #000000;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(1.45);
-      transition: opacity 140ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .film-card:hover .vf-corner,
-    .film-card:focus-within .vf-corner {
-      opacity: 1;
-      transform: translate(0, 0) scale(1);
-    }
-
-    .film-card:hover .vf-center-reticle,
-    .film-card:focus-within .vf-center-reticle {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-
-    /* Staggered card pop-in on load & filter */
-    .film-card.is-card-pop {
-      animation: filmCardPopIn 440ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-      animation-delay: var(--card-delay, 0ms);
-    }
-
-    @keyframes filmCardPopIn {
-      0% {
-        opacity: 0;
-        transform: translateY(22px) scale(0.92);
-      }
-
-      65% {
-        opacity: 1;
-        transform: translateY(-4px) scale(1.02);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* Camera Flash overlay on photo click */
-    .camera-flash-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 190;
-      pointer-events: none;
-      background-color: #ffffff;
-      opacity: 0;
-      display: none;
-    }
-
-    .camera-flash-overlay.is-flashing {
-      display: block;
-      animation: cameraFlashBurst 260ms ease-out forwards;
-    }
-
-    @keyframes cameraFlashBurst {
-      0% {
-        opacity: 0.92;
-      }
-
-      100% {
-        opacity: 0;
-      }
-    }
-
-    /* Decorative pixel props & blinking camera battery in outer margins */
-    .pixel-prop-btn {
-      position: absolute;
-      pointer-events: auto;
-      background: transparent;
-      border: 0;
-      padding: 4px;
-      cursor: pointer;
-      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .pixel-prop-btn:hover {
-      transform: scale(1.16) translateY(-4px);
-    }
-
-    .pixel-prop-btn.is-prop-boing svg {
-      animation: filmCardPopIn 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .pixel-float-slow {
-      animation: photoFloatSlow 4.8s ease-in-out infinite;
-    }
-
-    .pixel-float-alt {
-      animation: photoFloatSlow 5.6s ease-in-out infinite reverse;
-    }
-
-    .battery-blink {
-      animation: recBlink 1.35s steps(2, start) infinite;
-    }
-
-    @keyframes photoFloatSlow {
-
-      0%,
-      100% {
-        transform: translateY(0px) rotate(-1deg);
-      }
-
-      50% {
-        transform: translateY(-9px) rotate(1.5deg);
-      }
-    }
-
-    /* Floating Quick-Ascend BACK TO TOP button */
-    .floating-back-to-top {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .floating-back-to-top.is-visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 639px) {
-      .floating-back-to-top {
-        bottom: 12px;
-        right: 12px;
-        padding: 6px 10px !important;
-        font-size: 9px !important;
-      }
-    }
-
-    /* Fullscreen Lightbox <dialog> */
-    dialog.lightbox-dialog {
-      margin: auto;
-      width: min(940px, 95vw);
-      max-width: none;
-      max-height: 95vh;
-      background-color: #121212;
-      color: #f5f5f5;
-      border: 4px solid #ffffff;
-      box-shadow: 10px 10px 0px var(--accent-magenta-bright);
-      padding: 0;
-      overflow: hidden;
-    }
-
-    dialog.lightbox-dialog::backdrop {
-      background: rgba(5, 8, 6, 0.88);
-    }
-
-    .lightbox-stage {
-      position: relative;
-      background-color: #000000;
-      overflow: hidden;
-    }
-
-    @keyframes lbSlideFromRight {
-      0% {
-        opacity: 0;
-        transform: translateX(34px) scale(0.98);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    @keyframes lbSlideFromLeft {
-      0% {
-        opacity: 0;
-        transform: translateX(-34px) scale(0.98);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateX(0) scale(1);
-      }
-    }
-
-    .lb-anim-next {
-      animation: lbSlideFromRight 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .lb-anim-prev {
-      animation: lbSlideFromLeft 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Fixed 4px Pixel Scroll Progress Bar & Upward CRT Warp Scanline */
-    .scroll-progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 50;
-      height: 4px;
-      width: 0%;
-      pointer-events: none;
-      background: linear-gradient(90deg, #9ef01a 0%, #ffd60a 50%, #ff006e 100%);
-      box-shadow: 0 0 10px rgba(158, 240, 26, 0.7), 0 0 12px rgba(255, 0, 110, 0.45);
-      transition: width 60ms linear;
-    }
-
-    .crt-warp-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 160;
-      pointer-events: none;
-      overflow: hidden;
-      display: none;
-      background-image: repeating-linear-gradient(
-        180deg,
-        rgba(158, 240, 26, 0.08) 0px,
-        rgba(158, 240, 26, 0.08) 2px,
-        rgba(255, 0, 110, 0.05) 2px,
-        rgba(255, 0, 110, 0.05) 4px
-      );
-    }
-
-    .crt-warp-overlay.is-warping {
-      display: block;
-    }
-
-    .crt-warp-band {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -28%;
-      height: 28%;
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        rgba(158, 240, 26, 0.55) 28%,
-        rgba(255, 255, 255, 0.92) 50%,
-        rgba(255, 0, 110, 0.55) 72%,
-        transparent 100%
-      );
-      box-shadow: 0 0 40px rgba(158, 240, 26, 0.65), 0 0 60px rgba(255, 0, 110, 0.5);
-      animation: crtWarpSweep 360ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
-    }
-
-    @keyframes crtWarpSweep {
-      0% {
-        transform: translateY(0%);
-        opacity: 0.92;
-      }
-      45% {
-        transform: translateY(-210%);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-480%);
-        opacity: 0;
-      }
-    }
-
-    /* Cross-page RPG Pixel Block Mosaic Wipe (16x10 staggered random tiles) */
-    html.has-mosaic-unwipe::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 9998;
-      background-color: #0d0d0d;
-      pointer-events: none;
-    }
-
-    .pixel-mosaic-wipe {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      pointer-events: none;
-      display: none;
-      grid-template-columns: repeat(16, minmax(0, 1fr));
-      grid-template-rows: repeat(10, minmax(0, 1fr));
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    .pixel-mosaic-wipe.is-wiping-out {
-      display: grid;
-      pointer-events: auto;
-    }
-
-    .pixel-mosaic-wipe.is-unwiping {
-      display: grid;
-      pointer-events: none;
-    }
-
-    .mosaic-cell {
-      width: calc(100% + 1px);
-      height: calc(100% + 1px);
-      transform-origin: center;
-      will-change: transform, opacity;
-    }
-
-    .pixel-mosaic-wipe.is-wiping-out .mosaic-cell {
-      opacity: 0;
-      transform: scale(0.5);
-      animation: mosaicCellIn 140ms cubic-bezier(0.22, 1, 0.36, 1) var(--cell-delay, 0ms) forwards;
-    }
-
-    .pixel-mosaic-wipe.is-unwiping .mosaic-cell {
-      opacity: 1;
-      transform: scale(1);
-      animation: mosaicCellOut 140ms cubic-bezier(0.22, 1, 0.36, 1) var(--cell-delay, 0ms) forwards;
-    }
-
-    @keyframes mosaicCellIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.5);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes mosaicCellOut {
-      0% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.5);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-
-      .crt-warp-overlay,
-      .pixel-mosaic-wipe {
-        display: none;
-      }
-    }
-  </style>
-
-  <script>
-    if (new URLSearchParams(window.location.search).get("fromWarp") === "1") {
-      document.documentElement.classList.add("has-mosaic-unwipe");
-      document.documentElement.dataset.fromWarp = "1";
-    }
-  </script>
-  <script src="https://cdn.tailwindcss.com" defer></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/off-screen.css" />
 </head>
 
-<body class="bg-[#0D0D0D] text-[#F5F5F5] min-h-screen flex flex-col">
-  <a href="#gallery-section" class="skip-link">Skip to photography gallery</a>
+<body>
+  <!-- Continuous Global Active Topographic Background -->
+  <canvas id="active-bg-canvas" class="global-active-bg" aria-hidden="true"></canvas>
 
-  <div id="polite-announcer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
-  <div id="photo-scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
-  <div id="camera-flash-overlay" class="camera-flash-overlay" aria-hidden="true"></div>
-  <div id="photo-crt-warp" class="crt-warp-overlay" aria-hidden="true">
-    <span class="crt-warp-band"></span>
-  </div>
-  <div id="pixel-mosaic-wipe" class="pixel-mosaic-wipe" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Skip to Off Screen archive</a>
 
-  <!-- Pixel Starfield Background + Interactive Camera Pixel Props (Outer margins on xl+) -->
-  <div class="starfield-layer pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-    <svg class="h-full w-full opacity-75" preserveAspectRatio="none" viewBox="0 0 1200 900" fill="none"
-      xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-      <rect x="65" y="95" width="4" height="4" fill="#FFFFFF" />
-      <rect x="190" y="210" width="6" height="6" fill="#9EF01A" opacity="0.7" />
-      <rect x="330" y="65" width="4" height="4" fill="#FFFFFF" />
-      <rect x="520" y="130" width="4" height="4" fill="#FFD60A" opacity="0.8" />
-      <rect x="780" y="80" width="6" height="6" fill="#FFFFFF" />
-      <rect x="1020" y="160" width="4" height="4" fill="#FF006E" opacity="0.85" />
-      <rect x="1135" y="90" width="6" height="6" fill="#FFFFFF" />
-      <rect x="85" y="540" width="6" height="6" fill="#FFFFFF" />
-      <rect x="1120" y="610" width="6" height="6" fill="#9EF01A" opacity="0.75" />
-      <rect x="250" y="790" width="4" height="4" fill="#FFFFFF" />
-      <rect x="940" y="810" width="4" height="4" fill="#FFD60A" opacity="0.7" />
-    </svg>
+  <!-- ======================================================================
+       0. FLOATING NAVBAR & CURVED FULL-SCREEN MENU OVERLAY
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-wordmark" aria-label="Ahmad Fauzi, return to main portfolio">
+        <span class="nav-wordmark-top">AHMAD</span>
+        <span class="nav-wordmark-bot">FAUZI</span>
+      </a>
 
-    <div class="hidden xl:block">
-      <!-- Top-Left: Floating Retro Pixel Camera -->
-      <button type="button" aria-label="Click floating retro pixel camera"
-        class="pixel-prop-btn pixel-float-slow top-28 left-4">
-        <svg class="w-12 h-11 drop-shadow-[3px_3px_0_#000]" viewBox="0 0 14 12" fill="none"
-          xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <rect x="4" y="1" width="6" height="2" fill="#FFD60A" />
-          <rect x="1" y="3" width="12" height="8" fill="#1C3823" />
-          <rect x="2" y="4" width="10" height="6" fill="#374151" />
-          <rect x="4" y="4" width="6" height="6" fill="#9EF01A" />
-          <rect x="5" y="5" width="4" height="4" fill="#0D0D0D" />
-          <rect x="6" y="6" width="2" height="2" fill="#7CC6FE" />
-          <rect x="10" y="4" width="2" height="1" fill="#FF006E" />
-        </svg>
-      </button>
+      <div class="nav-actions">
+        <a href="./projects.html" class="btn-gold btn-gold--nav">
+          <span class="nav-cv-label">ON SCREEN</span>
+          <span class="arrow-ico" aria-hidden="true">↗</span>
+        </a>
 
-      <!-- Mid-Left: Blinking Pixel Camera Battery -->
-      <button type="button" aria-label="Click blinking pixel camera battery"
-        class="pixel-prop-btn pixel-float-alt top-1/2 -translate-y-1/2 left-4">
-        <svg class="w-10 h-12 drop-shadow-[3px_3px_0_#000]" viewBox="0 0 10 12" fill="none"
-          xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <rect x="3" y="1" width="4" height="1" fill="#CBD5E1" />
-          <rect x="2" y="2" width="6" height="9" fill="#E5E7EB" />
-          <rect x="3" y="3" width="4" height="7" fill="#0D0D0D" />
-          <rect class="battery-blink" x="3" y="4" width="4" height="2" fill="#9EF01A" />
-          <rect x="3" y="7" width="4" height="2" fill="#9EF01A" />
-        </svg>
-      </button>
+        <button id="menu-toggle" type="button" class="burger-btn" aria-expanded="false" aria-controls="menu-overlay"
+          aria-label="Toggle site menu">
+          <span class="burger-bars" aria-hidden="true">
+            <span class="burger-line burger-line--top"></span>
+            <span class="burger-line burger-line--bot"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-      <!-- Bottom-Left: Mini Pixel SD Memory Card & Star -->
-      <button type="button" aria-label="Click bouncing pixel SD card"
-        class="pixel-prop-btn star-twinkle-alt bottom-24 left-5">
-        <svg class="w-10 h-11 drop-shadow-[3px_3px_0_#000]" viewBox="0 0 10 12" fill="none"
-          xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <rect x="3" y="1" width="6" height="10" fill="#3A86FF" />
-          <rect x="2" y="3" width="7" height="8" fill="#1D4ED8" />
-          <rect x="3" y="2" width="1" height="2" fill="#FFD60A" />
-          <rect x="5" y="2" width="1" height="2" fill="#FFD60A" />
-          <rect x="7" y="2" width="1" height="2" fill="#FFD60A" />
-          <rect x="3" y="5" width="5" height="4" fill="#FFFFFF" />
-          <rect x="4" y="6" width="3" height="2" fill="#FF006E" />
-        </svg>
-      </button>
+  <!-- Curved Full-Screen Suit Blue Menu Overlay (Active Route Marked with Ruby Optic Beam!) -->
+  <div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Primary navigation"
+    aria-hidden="true">
+    <div id="menu-backdrop" class="menu-backdrop"></div>
 
-      <!-- Top-Right: Floating 35mm Film Roll Canister -->
-      <button type="button" aria-label="Click floating 35mm pixel film roll"
-        class="pixel-prop-btn pixel-float-slow top-28 right-5">
-        <svg class="w-12 h-12 drop-shadow-[3px_3px_0_#000]" viewBox="0 0 12 12" fill="none"
-          xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <rect x="3" y="1" width="6" height="2" fill="#FFD60A" />
-          <rect x="2" y="3" width="8" height="8" fill="#1C1C1C" />
-          <rect x="2" y="4" width="6" height="6" fill="#FFD60A" />
-          <rect x="4" y="5" width="2" height="4" fill="#FF006E" />
-          <rect x="9" y="5" width="2" height="4" fill="#94A3B8" />
-        </svg>
-      </button>
+    <div id="menu-curtain" class="menu-curtain" data-lenis-prevent>
+      <div class="menu-grid">
+        <div class="menu-collage-wrap">
+          <div class="menu-collage-2x2">
+            <a href="./index.html" class="menu-quad" data-quad="0" aria-label="Go to Home Portfolio">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="8" y="8" width="64" height="64" rx="14" stroke="rgba(250,204,21,0.22)" stroke-width="1.2"
+                  stroke-dasharray="4 4" />
+                <path d="M14 34C26 24 54 24 66 34V46C54 54 26 54 14 46V34Z" stroke="#FACC15" stroke-width="2.4"
+                  stroke-linejoin="round" />
+                <path d="M21 38C30 35 50 35 59 38V42C50 45 30 45 21 42V38Z" fill="#EF4444" />
+                <line x1="25" y1="40" x2="55" y2="40" stroke="#FFF1F2" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <span class="menu-quad-tag">01. Home</span>
+            </a>
 
-      <!-- Mid-Right: Floating Pixel Prime Lens -->
-      <button type="button" aria-label="Click floating pixel camera lens"
-        class="pixel-prop-btn pixel-float-alt top-[56%] right-5">
-        <svg class="w-12 h-12 drop-shadow-[3px_3px_0_#000]" viewBox="0 0 12 12" fill="none"
-          xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
-          <rect x="3" y="1" width="6" height="10" fill="#475569" />
-          <rect x="1" y="3" width="10" height="6" fill="#334155" />
-          <rect x="2" y="2" width="8" height="8" fill="#1E293B" />
-          <rect x="3" y="3" width="6" height="6" fill="#0D0D0D" />
-          <rect x="4" y="4" width="4" height="4" fill="#3A86FF" />
-          <rect x="5" y="4" width="2" height="1" fill="#FFFFFF" />
-          <rect x="6" y="6" width="2" height="1" fill="#FF006E" />
-        </svg>
-      </button>
+            <a href="./projects.html" class="menu-quad" data-quad="1" aria-label="Open On Screen Projects">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="11" y="16" width="58" height="44" rx="7" stroke="currentColor" stroke-width="2.2" />
+                <line x1="11" y1="27" x2="69" y2="27" stroke="rgba(244,246,250,0.28)" stroke-width="1.6" />
+                <rect x="17" y="20.5" width="12" height="2.6" rx="1.3" fill="#FACC15" />
+                <rect x="57" y="20.5" width="6" height="2.6" rx="1.3" fill="#EF4444" />
+                <path d="M31 37L24 44L31 51M49 37L56 44L49 51" stroke="#FACC15" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="43" y1="35" x2="37" y2="53" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+              <span class="menu-quad-tag">02. On Screen</span>
+            </a>
+
+            <a href="#os-editorial-spine" class="menu-quad is-active" data-quad="2" aria-label="Off Screen Top">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M14 26V16H24M56 16H66V26M66 54V64H56M24 64H14V54" stroke="rgba(244,246,250,0.42)"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="40" cy="40" r="21" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="40" cy="40" r="10.5" stroke="#FACC15" stroke-width="2.2" />
+                <path d="M40 19L46 31M58 29.5L48 36M58 50.5L46 47M40 61L34 49M22 50.5L32 44M22 29.5L34 33"
+                  stroke="rgba(250,204,21,0.65)" stroke-width="1.6" stroke-linecap="round" />
+                <rect x="36.5" y="39" width="7" height="2" rx="1" fill="#EF4444" />
+              </svg>
+              <span class="menu-quad-tag">03. Off Screen</span>
+            </a>
+
+            <a href="#personal-archives" class="menu-quad" data-quad="3" aria-label="Jump to Personal Archives">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <polygon points="40,14 64,27 40,40 16,27" stroke="#FACC15" stroke-width="2.3"
+                  stroke-linejoin="round" fill="rgba(250,204,21,0.08)" />
+                <polyline points="16,39 40,52 64,39" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <polyline points="16,51 40,64 64,51" stroke="rgba(244,246,250,0.52)" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="33" y1="27" x2="47" y2="27" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span class="menu-quad-tag">04. Archives</span>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Off Screen navigation">
+          <ul class="menu-nav-list">
+            <li class="menu-nav-item">
+              <a href="./index.html" class="menu-nav-link" data-quad-target="0">
+                <span>HOME</span>
+                <span class="menu-nav-idx">01</span>
+              </a>
+            </li>
+            <li class="menu-nav-item">
+              <a href="./projects.html" class="menu-nav-link" data-quad-target="1">
+                <span>ON SCREEN</span>
+                <span class="menu-nav-idx">02</span>
+              </a>
+            </li>
+            <li class="menu-nav-item">
+              <a href="#os-editorial-spine" class="menu-nav-link is-current" data-quad-target="2" aria-current="page">
+                <span>OFF SCREEN</span>
+                <span class="menu-nav-idx">03</span>
+              </a>
+            </li>
+            <li class="menu-nav-item">
+              <a href="#personal-archives" class="menu-nav-link" data-quad-target="3">
+                <span>ARCHIVES</span>
+                <span class="menu-nav-idx">04</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="menu-bottom-links">
+        <div class="menu-socials">
+          <a href="https://github.com/Mattazz44" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution" target="_blank"
+            rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="mailto:hasbinasutionahmadfauzi@gmail.com">Email ↗</a>
+          <a href="https://wa.me/6285372817753" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+        <span style="color:var(--accent-gold);">AHMAD FAUZI HASBI NASUTION</span>
+      </div>
     </div>
   </div>
 
-  <!-- Top Navigation Header -->
-  <header class="relative z-10 border-b-4 border-[#262626] bg-[#121212]">
-    <nav aria-label="Photography archive navigation" class="top-nav-row mx-auto max-w-6xl px-4 py-3.5 sm:px-6">
-      <a href="./index.html?skipIntro=1"
-        class="pixel-btn btn-gold bg-[#FFD60A] text-[#0D0D0D] hover:bg-[#FFE347] text-xs sm:text-sm">
-        <span aria-hidden="true">&#9668;</span>
-        <span>BACK TO DEV PORTFOLIO</span>
-      </a>
+  <main id="main-content">
+    <!-- ====================================================================
+         UNINTERRUPTED ARCHIVAL LIGHT SPINE: HERO -> MARQUEE -> MANIFESTO
+         With Persistent Cross-Section 9-Frame Scroll Morphing Flipbook!
+         ==================================================================== -->
+    <div id="os-editorial-spine" class="os-editorial-spine light-canvas" data-nav-tone="light">
 
-      <div class="flex items-center gap-2.5">
-        <span
-          class="hidden sm:inline-flex items-center gap-1.5 border-2 border-[#9EF01A] bg-[#0B160D] px-2.5 py-1 font-pixel-ui text-[10px] font-bold text-[#9EF01A]">
-          PIXEL VIEWFINDER
-        </span>
-        <button id="sfx-toggle-btn" type="button" aria-pressed="true"
-          class="pixel-btn pixel-btn-mini btn-dark bg-[#0D0D0D] text-[#FFD60A] border-white hover:bg-[#1C1C1C]">
-          SFX: ON
+      <!-- Persistent 9-Frame Morphing Flipbook (Overlaps "SCREEN", Passes Under Marquee, Centers on Manifesto!) -->
+      <div id="os-flipbook-stage" class="os-flipbook-stage">
+        <button id="os-flipbook-btn" type="button" class="os-flipbook-btn"
+          aria-label="Inspect current Off Screen photo in full viewer">
+          <img class="os-flipbook-frame is-active" src="./photography/rallyhyundai.jpeg" width="800" height="920"
+            alt="Hyundai Rally Spec at FIA APRC North Sumatra" />
+          <img class="os-flipbook-frame" src="./photography/rallyyaris.jpeg" width="800" height="920"
+            alt="Toyota Yaris Rally at FIA APRC North Sumatra" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/rallysubaru.jpeg" width="800" height="920"
+            alt="Subaru Rally Legacy at FIA APRC North Sumatra" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/rallyskoda.jpeg" width="800" height="920"
+            alt="Skoda Rally Stage at FIA APRC North Sumatra" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/viewdanau.jpeg" width="800" height="920"
+            alt="Lakefront and Misty Peaks at Danau Toba" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/tanoponggol.jpeg" width="800" height="920"
+            alt="Tano Ponggol Canal Curve in Samosir" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/sabana.jpeg" width="800" height="920"
+            alt="Highlands of Lake Toba Savanna" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/citylightmedan.jpeg" width="800" height="920"
+            alt="City Lights of Medan at Lapangan Merdeka" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/kuil.jpeg" width="800" height="920"
+            alt="Vihara Setia Budi in Medan" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/rallygryaris.jpg" width="800" height="920"
+            alt="Toyota GR Yaris AP4 Gazoo Racing Indonesia on the Tobasari Tea Stage" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/rallyhawkeye.jpg" width="800" height="920"
+            alt="Subaru Impreza WRX STI Hawkeye in Tobasari Tea Plantation Dust" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/rallypeugeot208.jpg" width="800" height="920"
+            alt="Peugeot 208 Rally4 PH Sport at Sumut Rally" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/rumahbolon.webp" width="800" height="920"
+            alt="Batak Rumah Bolon traditional roofs on Samosir Island" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/ferrytoba.webp" width="800" height="920"
+            alt="White ferry crossing Lake Toba beneath the caldera cliff" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/bukitholbung.webp" width="800" height="920"
+            alt="Bukit Holbung green hills on Samosir Island" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/medan-centrepoint.webp" width="800" height="920"
+            alt="Centre Point and Stasiun Medan viaduct at night" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/medan-bankindonesia.webp" width="800" height="920"
+            alt="Bank Indonesia Medan 1907 facade and night street stall" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/medan-cityhall.webp" width="800" height="920"
+            alt="Grand City Hall Medan columns lit up at night" loading="lazy" />
+          <img class="os-flipbook-frame" src="./photography/medan-masjidraya.webp" width="800" height="920"
+            alt="Masjid Raya Al-Mashun 1906 Grand Mosque in Medan" loading="lazy" />
+
+          <div id="os-flipbook-hud" class="os-flipbook-hud" aria-hidden="true">
+            <span id="os-flipbook-label">Hyundai Rally Spec</span>
+            <span id="os-flipbook-count">01 / 19</span>
+          </div>
         </button>
+
+        <!-- Handwritten Signature Drawing Across Compact Square at Spine Bottom -->
+        <svg id="os-flipbook-sig" class="os-flipbook-sig" viewBox="36 0 236 222" aria-hidden="true">
+          <path id="os-flipbook-sig-path"
+            d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196 C 239,195 250,190 258,187" />
+        </svg>
       </div>
-    </nav>
-  </header>
 
-  <main class="relative z-10 flex-1">
-    <!-- Camera LCD Header & Interactive Category Filters -->
-    <section aria-labelledby="heading-photo-archive" class="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
-      <div class="camera-lcd-header p-5 sm:p-8">
-        <div class="relative z-10">
-          <!-- Telemetry HUD Row -->
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#1F3F27] pb-4">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span
-                class="btn-pink inline-flex items-center gap-2 border-2 border-black bg-[#D1005B] px-2.5 py-1 font-pixel-ui text-xs font-bold text-white shadow-[2px_2px_0_#000]">
-                <span>REC</span>
-                <span class="rec-indicator-dot" aria-hidden="true"></span>
-              </span>
-              <span
-                class="border-2 border-[#9EF01A] bg-[#122619] px-2.5 py-1 font-pixel-ui text-xs font-bold text-[#9EF01A]">
-                RAW // 35MM
-              </span>
+      <!-- SECTION 1: HERO MASTHEAD & EDITORIAL BIO -->
+      <section id="os-hero" class="os-hero" aria-labelledby="os-masthead-sr">
+        <h1 id="os-masthead-sr" class="sr-only">Off Screen: Ahmad Fauzi Hasbi Nasution Motorsport and 35mm Photo Archive</h1>
+
+        <div class="os-masthead-wrap" aria-hidden="true">
+          <p class="os-masthead">
+            <span class="os-mast-serif">OFF</span><span class="os-mast-sans">SCREEN</span>
+          </p>
+        </div>
+
+        <div class="container">
+          <div class="os-hero-grid">
+            <div class="os-bio-col">
+              <!-- Meta Strip Directly Under "OFF" -->
+              <div class="os-meta-strip">
+                <span class="os-meta-serif">Ahmad Fauzi</span>
+                <span class="os-meta-serif">Bogor · Medan</span>
+                <span class="os-hobby-cycler" aria-hidden="true">
+                  <!-- Icon 1: 35mm Rangefinder Camera -->
+                  <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+                    <rect x="4" y="10" width="28" height="19" rx="3.5" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M12 10L14.5 6.5H21.5L24 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <circle cx="18" cy="19.5" r="5.5" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="27" cy="14.5" r="1.4" fill="#EF4444" />
+                  </svg>
+                  <!-- Icon 2: Rally Steering Wheel -->
+                  <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M5.5 17H14.8M21.2 17H30.5M18 21.2V30.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <rect x="16.2" y="4.2" width="3.6" height="2.4" rx="1" fill="#FACC15" />
+                  </svg>
+                  <!-- Icon 3: Cyclops Visor -->
+                  <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+                  </svg>
+                  <!-- Icon 4: Highland Compass -->
+                  <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+                    <polygon points="18,9 21.5,18 18,27 14.5,18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    <polygon points="18,9 21.5,18 14.5,18" fill="#FACC15" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Editorial Narrative Bio -->
+              <div class="os-bio-block">
+                <span class="os-micro-eyebrow">OUTSIDE OF CODE</span>
+                <h2 class="os-bio-statement">
+                  When I step away from React and Figma, I bring my camera out to rally stages, Lake Toba roads,
+                  and <span class="os-bio-serif-muted">Medan streets at night</span>.
+                </h2>
+              </div>
+
+              <div class="os-bio-sig-row">
+                <svg class="os-bio-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path id="os-bio-sig-path"
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196 C 239,195 250,190 258,187" />
+                </svg>
+
+                <p class="os-bio-aside">
+                  Scroll down to flip through 19 photos from FIA APRC Tobasari, Danau Toba, Samosir,
+                  and Medan. Click any frame to open the full photo viewer.
+                </p>
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 font-pixel-ui text-[11px] text-[#D4E8D4]">
-              <span class="border border-[#2E5938] bg-[#071109] px-2.5 py-1">ISO 400 // F/2.8</span>
-              <span id="shot-count-label" class="border border-[#FFD60A] bg-[#071109] px-2.5 py-1 text-[#FFD60A]">
-                FRAMES: 09 // ALL SHOTS
-              </span>
-            </div>
+            <div class="os-hero-flip-placeholder" aria-hidden="true"></div>
           </div>
+        </div>
+      </section>
 
-          <!-- LCD Main Title -->
-          <div class="mt-5">
-            <p class="font-pixel-ui text-xs text-[#7CC6FE]">
-              AHMAD FAUZI // FIELD OBSERVATION LOG
-            </p>
-            <h1 id="heading-photo-archive"
-              class="mt-2 font-pixel-display text-white leading-snug text-xl sm:text-3xl lg:text-[2.25rem]">
-              VISUAL ARCHIVE // PHOTOGRAPHY
-            </h1>
-            <p class="mt-3 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#D4E8D4]">
-              Selected 35mm frames documenting architecture, highland landscapes, and FIA APRC rally action across North
-              Sumatra. Click any film card to inspect the full frame in Pixel Viewfinder mode.
-            </p>
+      <!-- HIGHER-Z FULL-BLEED FIELD MARQUEE (GLIDES DIRECTLY OVER THE FLIPBOOK PHOTO!) -->
+      <div class="os-marquee-band" aria-hidden="true">
+        <div class="os-marquee-track">
+          <div class="os-marquee-group">
+            <span class="os-marquee-mark">FIA APRC SUMUT</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">35mm Archive</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">DANAU TOBA</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark">SAMOSIR</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">Lapangan Merdeka</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">NORTH SUMATRA</span>
+          </div>
+          <div class="os-marquee-group">
+            <span class="os-marquee-mark">FIA APRC SUMUT</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">35mm Archive</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">DANAU TOBA</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark">SAMOSIR</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">Lapangan Merdeka</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">NORTH SUMATRA</span>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Category Filter Buttons -->
-      <div class="mt-7 flex flex-wrap items-center justify-between gap-4">
-        <div role="group" aria-label="Filter photography archive by category" class="flex flex-wrap gap-2.5">
-          <button type="button" data-filter="all" aria-pressed="true"
-            class="pixel-btn btn-pink bg-[#D1005B] text-white text-xs sm:text-sm">
-            [ ALL SHOTS ]
-          </button>
-          <button type="button" data-filter="street" aria-pressed="false"
-            class="pixel-btn btn-slate bg-[#1C1C1C] text-[#E5E7EB] border-[#4B5563] text-xs sm:text-sm">
-            [ STREET ]
-          </button>
-          <button type="button" data-filter="nature" aria-pressed="false"
-            class="pixel-btn btn-slate bg-[#1C1C1C] text-[#E5E7EB] border-[#4B5563] text-xs sm:text-sm">
-            [ NATURE &amp; LANDSCAPE ]
-          </button>
-          <button type="button" data-filter="motorsport" aria-pressed="false"
-            class="pixel-btn btn-slate bg-[#1C1C1C] text-[#E5E7EB] border-[#4B5563] text-xs sm:text-sm">
-            [ MOTORSPORT ]
-          </button>
+      <!-- SECTION 2: GIANT CENTERED IMPACT MANIFESTO (CONTINUOUS LIGHT CANVAS) -->
+      <section id="os-manifesto" class="os-manifesto" aria-label="Off Screen Editorial Manifesto">
+        <div class="container os-manifesto-inner">
+          <div class="os-crest-lockup" aria-hidden="true">
+            <svg class="os-laurel" viewBox="0 0 28 38" fill="none">
+              <path d="M22,34 C8,28 5,13 18,4 M12,26 L21,24 M9,18 L18,17 M12,11 L19,11" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="os-hobby-cycler">
+              <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+                <rect x="4" y="10" width="28" height="19" rx="3.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M12 10L14.5 6.5H21.5L24 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="18" cy="19.5" r="5.5" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="27" cy="14.5" r="1.4" fill="#EF4444" />
+              </svg>
+              <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M5.5 17H14.8M21.2 17H30.5M18 21.2V30.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+              </svg>
+              <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+                <polygon points="18,9 21.5,18 18,27 14.5,18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <svg class="os-laurel" viewBox="0 0 28 38" fill="none">
+              <path d="M6,34 C20,28 23,13 10,4 M16,26 L7,24 M19,18 L10,17 M16,11 L9,11" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <span class="os-micro-eyebrow">IPB UNIVERSITY · NORTH SUMATRA</span>
+
+          <h2 class="os-impact-heading">
+            <span class="os-impact-line">TRACKSIDE</span>
+            <span class="os-impact-line">DUST AND <span class="os-impact-serif">GRAVEL</span>,</span>
+            <span class="os-impact-line"><span class="os-impact-serif">OPEN</span> HIGHLANDS.</span>
+            <span class="os-impact-line">NIGHT LIGHTS <span class="os-impact-serif">AROUND</span></span>
+            <span class="os-impact-line">MEDAN ON</span>
+            <span class="os-impact-line">MY CAMERA.</span>
+          </h2>
+
+          <div id="os-spine-landing" class="os-spine-landing">
+            <span class="os-spine-caption">SCROLL TO VIEW PERSONAL ARCHIVES ↓</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         SECTION 3: PINNED 100dvh HORIZONTAL GALLERY: "PERSONAL ARCHIVES"
+         ==================================================================== -->
+    <section id="personal-archives" class="os-horizontal-section light-canvas" data-nav-tone="light"
+      aria-labelledby="os-archives-heading">
+      <div id="os-horizontal-pin" class="os-horizontal-pin">
+        <div id="os-horizontal-track" class="os-horizontal-track">
+
+          <!-- Intro Anchor Panel (Leftmost) -->
+          <div class="os-h-intro">
+            <div class="os-h-intro-head">
+              <span class="os-hobby-cycler" aria-hidden="true">
+                <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+                  <rect x="4" y="10" width="28" height="19" rx="3.5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M12 10L14.5 6.5H21.5L24 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <circle cx="18" cy="19.5" r="5.5" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M5.5 17H14.8M21.2 17H30.5M18 21.2V30.5" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                  <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" />
+                  <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+                </svg>
+                <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+                  <polygon points="18,9 21.5,18 18,27 14.5,18" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+              </span>
+
+              <h2 id="os-archives-heading" class="os-h-hybrid-title">
+                <span class="os-h-hybrid-sans">PERSONAL</span>
+                <span class="os-h-hybrid-serif">ARCHIVES</span>
+              </h2>
+            </div>
+
+            <button type="button" class="os-h-intro-thumb" data-frame-slot="08"
+              aria-label="Inspect Subaru Rally Legacy FIA APRC">
+              <img src="./photography/rallysubaru.jpeg" width="480" height="580"
+                alt="Subaru Rally Legacy kicking dust on dirt stage" loading="lazy" />
+            </button>
+          </div>
+
+          <!-- CHAPTER 01 (ODD POLARITY: Title High | Tall Hero High + Quote Below | Diagonal Pair) -->
+          <article class="os-h-chapter os-h-chapter--odd" aria-label="Chapter 01: FIA APRC Rally">
+            <div class="os-h-chapter-lead">
+              <span class="os-h-ch-index">01. MOTORSPORT</span>
+              <h3 class="os-h-ch-title">FIA APRC<br />RALLY</h3>
+              <p class="os-h-ch-caption">
+                Trackside shots from gravel special stages at FIA APRC North Sumatra.
+              </p>
+            </div>
+
+            <div class="os-h-hero-col">
+              <button type="button" class="os-museum-print" data-frame-slot="06">
+                <span class="os-print-stamp">
+                  <span>SUMATERA UTARA, FIA APRC</span>
+                  <span class="os-print-num">#06</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--tall">
+                  <img src="./photography/rallyhyundai.jpeg" width="640" height="760"
+                    alt="Hyundai Rally Spec sliding across gravel during FIA APRC" loading="lazy" />
+                </div>
+              </button>
+
+              <div class="os-pull-quote">
+                <blockquote>
+                  “Trackside rally shooting gives you one split second before the dust covers everything.”
+                </blockquote>
+                <svg class="os-pull-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="os-h-pair-stagger">
+              <button type="button" class="os-museum-print os-pair-top" data-frame-slot="09">
+                <span class="os-print-stamp">
+                  <span>TOYOTA YARIS · SUMUT</span>
+                  <span class="os-print-num">#09</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/rallyyaris.jpeg" width="440" height="380"
+                    alt="Toyota Yaris Rally navigating dust cloud" loading="lazy" />
+                </div>
+              </button>
+
+              <button type="button" class="os-museum-print os-pair-bot" data-frame-slot="07">
+                <span class="os-print-stamp">
+                  <span>ŠKODA STAGE · PANNING</span>
+                  <span class="os-print-num">#07</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/rallyskoda.jpeg" width="440" height="380"
+                    alt="Skoda Rally Stage kicking red gravel dust" loading="lazy" />
+                </div>
+              </button>
+            </div>
+          </article>
+
+          <!-- CHAPTER 02 (EVEN POLARITY FLIP: Title Mid | Quote Above + Bottom-Anchored Hero | Vertical Stack) -->
+          <article class="os-h-chapter os-h-chapter--even" aria-label="Chapter 02: Lake Toba Highlands">
+            <div class="os-h-chapter-lead">
+              <span class="os-h-ch-index">02. LANDSCAPE</span>
+              <h3 class="os-h-ch-title">LAKE TOBA<br />HIGHLANDS</h3>
+              <p class="os-h-ch-caption">
+                Lake Toba waterfronts, volcanic hills, and canal views across Samosir.
+              </p>
+            </div>
+
+            <div class="os-h-hero-col">
+              <div class="os-pull-quote">
+                <blockquote>
+                  “Early mornings around Lake Toba are quiet, cool, and easy to lose track of time in.”
+                </blockquote>
+                <svg class="os-pull-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196" />
+                </svg>
+              </div>
+
+              <button type="button" class="os-museum-print" data-frame-slot="04">
+                <span class="os-print-stamp">
+                  <span>DANAU TOBA · MISTY PEAKS</span>
+                  <span class="os-print-num">#04</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--wide">
+                  <img src="./photography/viewdanau.jpeg" width="760" height="500"
+                    alt="Lake Toba waterfront and misty hills" loading="lazy" />
+                </div>
+              </button>
+            </div>
+
+            <div class="os-h-pair-stack">
+              <button type="button" class="os-museum-print" data-frame-slot="05">
+                <span class="os-print-stamp">
+                  <span>TANO PONGGOL, SAMOSIR</span>
+                  <span class="os-print-num">#05</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/tanoponggol.jpeg" width="460" height="360"
+                    alt="Elevated canal curve of Tano Ponggol in Samosir" loading="lazy" />
+                </div>
+              </button>
+
+              <button type="button" class="os-museum-print" data-frame-slot="03">
+                <span class="os-print-stamp">
+                  <span>HIGHLANDS OF LAKE TOBA</span>
+                  <span class="os-print-num">#03</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--wide">
+                  <img src="./photography/sabana.jpeg" width="460" height="300"
+                    alt="Green highland savanna hills around Lake Toba" loading="lazy" />
+                </div>
+              </button>
+            </div>
+          </article>
+
+          <!-- CHAPTER 03 (ODD POLARITY: Title High | Tall Hero High + Quote Below | Staggered Pair) -->
+          <article class="os-h-chapter os-h-chapter--odd" aria-label="Chapter 03: Medan After Hours">
+            <div class="os-h-chapter-lead">
+              <span class="os-h-ch-index">03. STREET &amp; ARCHITECTURE</span>
+              <h3 class="os-h-ch-title">MEDAN<br />AFTER HOURS</h3>
+              <p class="os-h-ch-caption">
+                Night walks and old landmarks around Lapangan Merdeka and Kesawan, Medan.
+              </p>
+            </div>
+
+            <div class="os-h-hero-col">
+              <button type="button" class="os-museum-print" data-frame-slot="02">
+                <span class="os-print-stamp">
+                  <span>LAPANGAN MERDEKA, MEDAN</span>
+                  <span class="os-print-num">#02</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--tall">
+                  <img src="./photography/citylightmedan.jpeg" width="640" height="760"
+                    alt="Historic Medan Post Office lit up at night near modern towers" loading="lazy" />
+                </div>
+              </button>
+
+              <div class="os-pull-quote">
+                <blockquote>
+                  “Medan feels completely different after dark, when the old colonial buildings light up.”
+                </blockquote>
+                <svg class="os-pull-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="os-h-pair-stagger">
+              <button type="button" class="os-museum-print os-pair-top" data-frame-slot="01">
+                <span class="os-print-stamp">
+                  <span>VIHARA SETIA BUDI</span>
+                  <span class="os-print-num">#01</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/kuil.jpeg" width="440" height="380"
+                    alt="Low-angle view of Vihara Setia Budi pagoda in Medan" loading="lazy" />
+                </div>
+              </button>
+
+              <button type="button" class="os-museum-print os-pair-bot" data-frame-slot="16">
+                <span class="os-print-stamp">
+                  <span>CENTRE POINT · RAIL VIADUCT</span>
+                  <span class="os-print-num">#16</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--ig45-pair">
+                  <img src="./photography/medan-centrepoint.webp" width="400" height="500"
+                    alt="Centre Point sign and elevated train track above Stasiun Medan at night" loading="lazy" />
+                </div>
+              </button>
+            </div>
+
+            <div class="os-h-hero-col os-h-hero-col--portrait">
+              <button type="button" class="os-museum-print os-museum-print--fit" data-frame-slot="17">
+                <span class="os-print-stamp">
+                  <span>BANK INDONESIA (1907) · NIGHT</span>
+                  <span class="os-print-num">#17</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--ig45">
+                  <img src="./photography/medan-bankindonesia.webp" width="480" height="600"
+                    alt="Lit 1907 Bank Indonesia Medan facade above a late-night street stall" loading="lazy" />
+                </div>
+              </button>
+
+              <div class="os-pull-quote">
+                <blockquote>
+                  “Warm spotlights on the 1907 Bank Indonesia facade right above a late-night street stall in Kesawan.”
+                </blockquote>
+              </div>
+            </div>
+
+            <div class="os-h-pair-stagger">
+              <button type="button" class="os-museum-print os-pair-top" data-frame-slot="18">
+                <span class="os-print-stamp">
+                  <span>GRAND CITY HALL · MEDAN</span>
+                  <span class="os-print-num">#18</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--ig45-pair">
+                  <img src="./photography/medan-cityhall.webp" width="400" height="500"
+                    alt="Tall columns of Grand City Hall Medan lit up at night" loading="lazy" />
+                </div>
+              </button>
+
+              <button type="button" class="os-museum-print os-pair-bot" data-frame-slot="19">
+                <span class="os-print-stamp">
+                  <span>MASJID RAYA AL-MASHUN</span>
+                  <span class="os-print-num">#19</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--ig45-pair">
+                  <img src="./photography/medan-masjidraya.webp" width="400" height="500"
+                    alt="Masjid Raya Al-Mashun 1906 Grand Mosque with green tiles and dark domes in Medan" loading="lazy" />
+                </div>
+              </button>
+            </div>
+          </article>
+
+          <!-- CHAPTER 04 (EVEN POLARITY: Tobasari Tea Stages) -->
+          <article class="os-h-chapter os-h-chapter--even" aria-label="Chapter 04: Tobasari Tea Stages">
+            <div class="os-h-chapter-lead">
+              <span class="os-h-ch-index">04. MOTORSPORT · TOBASARI</span>
+              <h3 class="os-h-ch-title">TEA STAGE<br />DUST</h3>
+              <p class="os-h-ch-caption">
+                Gravel runs through the Tobasari tea plantation featuring Gazoo Racing, Subaru Hawkeye, and Peugeot Rally4.
+              </p>
+            </div>
+
+            <div class="os-h-hero-col">
+              <div class="os-pull-quote">
+                <blockquote>
+                  “Red dirt, green tea rows, and thick gravel dust under late afternoon sun in Tobasari.”
+                </blockquote>
+                <svg class="os-pull-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196" />
+                </svg>
+              </div>
+
+              <button type="button" class="os-museum-print" data-frame-slot="10">
+                <span class="os-print-stamp">
+                  <span>GAZOO RACING · GR YARIS AP4</span>
+                  <span class="os-print-num">#10</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--wide">
+                  <img src="./photography/rallygryaris.jpg" width="760" height="500"
+                    alt="Toyota Gazoo Racing Indonesia GR Yaris charging down Tobasari tea stage" loading="lazy" />
+                </div>
+              </button>
+            </div>
+
+            <div class="os-h-pair-stack">
+              <button type="button" class="os-museum-print" data-frame-slot="11">
+                <span class="os-print-stamp">
+                  <span>SUBARU HAWKEYE · TOBASARI</span>
+                  <span class="os-print-num">#11</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/rallyhawkeye.jpg" width="460" height="360"
+                    alt="Subaru Impreza WRX STI Hawkeye running through tea plantation dust" loading="lazy" />
+                </div>
+              </button>
+
+              <button type="button" class="os-museum-print" data-frame-slot="12">
+                <span class="os-print-stamp">
+                  <span>PEUGEOT 208 RALLY4 · PH SPORT</span>
+                  <span class="os-print-num">#12</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--wide">
+                  <img src="./photography/rallypeugeot208.jpg" width="460" height="300"
+                    alt="Gold and white Peugeot 208 Rally4 running down Sumut gravel stage" loading="lazy" />
+                </div>
+              </button>
+            </div>
+          </article>
+
+          <!-- CHAPTER 05 (ODD POLARITY: Samosir Heritage & Caldera) -->
+          <article class="os-h-chapter os-h-chapter--odd" aria-label="Chapter 05: Samosir Heritage and Caldera">
+            <div class="os-h-chapter-lead">
+              <span class="os-h-ch-index">05. SAMOSIR · CALDERA</span>
+              <h3 class="os-h-ch-title">SAMOSIR<br />HORIZONS</h3>
+              <p class="os-h-ch-caption">
+                Traditional Batak Rumah Bolon roofs, Lake Toba ferries, and Bukit Holbung hills.
+              </p>
+            </div>
+
+            <div class="os-h-hero-col">
+              <button type="button" class="os-museum-print" data-frame-slot="13">
+                <span class="os-print-stamp">
+                  <span>RUMAH BOLON · SAMOSIR</span>
+                  <span class="os-print-num">#13</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--tall">
+                  <img src="./photography/rumahbolon.webp" width="640" height="760"
+                    alt="Traditional Batak Rumah Bolon curved roofs with white rooster in Samosir" loading="lazy" />
+                </div>
+              </button>
+
+              <div class="os-pull-quote">
+                <blockquote>
+                  “Between traditional Batak roofs and the Lake Toba caldera cliffs, everything out here feels huge.”
+                </blockquote>
+                <svg class="os-pull-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="os-h-pair-stagger">
+              <button type="button" class="os-museum-print os-pair-top" data-frame-slot="14">
+                <span class="os-print-stamp">
+                  <span>CALDERA FERRY · TOBA</span>
+                  <span class="os-print-num">#14</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/ferrytoba.webp" width="440" height="380"
+                    alt="White ferry crossing Lake Toba below the green caldera cliff" loading="lazy" />
+                </div>
+              </button>
+
+              <button type="button" class="os-museum-print os-pair-bot" data-frame-slot="15">
+                <span class="os-print-stamp">
+                  <span>BUKIT HOLBUNG · RIDGE</span>
+                  <span class="os-print-num">#15</span>
+                </span>
+                <div class="os-print-img-wrap os-print-img-wrap--square">
+                  <img src="./photography/bukitholbung.webp" width="440" height="380"
+                    alt="Bukit Holbung green ridges under big clouds" loading="lazy" />
+                </div>
+              </button>
+            </div>
+          </article>
+
+          <!-- CHAPTER 06 (EVEN POLARITY: Interactive Filterable 19-Frame Contact Sheet) -->
+          <article class="os-h-chapter os-h-chapter--even" aria-label="Chapter 06: Photo Contact Sheet">
+            <div class="os-h-chapter-lead">
+              <span class="os-h-ch-index">06. PHOTO INDEX</span>
+              <h3 class="os-h-ch-title">CONTACT<br />SHEET 19</h3>
+              <p class="os-h-ch-caption">
+                Filter all nineteen photos by category and click any frame to see camera notes.
+              </p>
+            </div>
+
+            <div class="os-h-contact-panel">
+              <div class="os-mini-toolbar">
+                <div class="os-mini-filters" role="tablist" aria-label="Filter 19 frames">
+                  <button type="button" role="tab" aria-selected="true" data-cat="all"
+                    class="os-mini-filter-btn is-active">All (19)</button>
+                  <button type="button" role="tab" aria-selected="false" data-cat="motorsport"
+                    class="os-mini-filter-btn">Rally (7)</button>
+                  <button type="button" role="tab" aria-selected="false" data-cat="nature"
+                    class="os-mini-filter-btn">Nature (5)</button>
+                  <button type="button" role="tab" aria-selected="false" data-cat="street"
+                    class="os-mini-filter-btn">Heritage &amp; Street (7)</button>
+                </div>
+                <span id="os-mini-count" class="os-mini-count" aria-live="polite">19 / 19 FRAMES</span>
+              </div>
+
+              <div id="os-mini-grid" class="os-mini-grid"></div>
+            </div>
+          </article>
         </div>
 
-        <p class="font-pixel-ui text-xs text-[#B8C4D4]">
-          HOVER CARD FOR RETICLE // CLICK FOR LIGHTBOX
-        </p>
+        <!-- Bottom Minimal Horizontal Progress HUD -->
+        <div class="os-h-hud" aria-hidden="true">
+          <span id="os-h-hud-label" class="os-h-hud-label">PERSONAL ARCHIVES · INTRO</span>
+          <div class="os-h-hud-bar">
+            <div id="os-h-hud-fill" class="os-h-hud-fill"></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Film-Frame Photo Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
-    <section id="gallery-section" aria-label="Photography gallery grid"
-      class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20">
-      <div id="gallery-grid" class="gallery-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Slots rendered cleanly in DOM and bound to lightbox/filter controls by script -->
+    <!-- ====================================================================
+         SECTION 4: 7-CARD SYMMETRICAL FANNED ARC
+         ==================================================================== -->
+    <section id="os-socials" class="os-socials-section light-canvas" data-nav-tone="light"
+      aria-labelledby="os-socials-heading">
+      <div class="container os-socials-inner">
+        <span class="os-hobby-cycler" aria-hidden="true">
+          <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+            <rect x="4" y="10" width="28" height="19" rx="3.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 10L14.5 6.5H21.5L24 10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="18" cy="19.5" r="5.5" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="18" cy="18" r="3.2" stroke="currentColor" stroke-width="1.8" />
+            <path d="M5.5 17H14.8M21.2 17H30.5M18 21.2V30.5" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+            <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" />
+            <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+          </svg>
+          <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="18,9 21.5,18 18,27 14.5,18" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </span>
+
+        <h2 id="os-socials-heading" class="os-socials-title">
+          <span class="os-socials-sans">WHAT’S UP</span>
+          <span class="os-socials-serif">THROUGH THE LENS</span>
+        </h2>
+
+        <span class="mobile-swipe-hint" aria-hidden="true">SWIPE TO BROWSE ALL 7 PHOTOS →</span>
+
+        <!-- 7-Card Symmetrical Fanned Arc -->
+        <div class="os-fan-7" role="list" aria-label="Seven featured Off Screen captures">
+          <button type="button" class="os-fan-card" data-fan="-3" data-ar="portrait" data-frame-slot="13"
+            role="listitem" aria-label="Inspect Rumah Bolon Samosir">
+            <img src="./photography/rumahbolon.webp" width="260" height="390" alt="Rumah Bolon Samosir" loading="lazy" />
+            <span class="os-fan-caption">#13 · Rumah Bolon Samosir</span>
+          </button>
+          <button type="button" class="os-fan-card" data-fan="-2" data-ar="portrait" data-frame-slot="03"
+            role="listitem" aria-label="Inspect Highlands of Lake Toba">
+            <img src="./photography/sabana.jpeg" width="260" height="390" alt="Highlands of Lake Toba" loading="lazy" />
+            <span class="os-fan-caption">#03 · Lake Toba Savanna</span>
+          </button>
+          <button type="button" class="os-fan-card" data-fan="-1" data-ar="wide" data-frame-slot="12"
+            role="listitem" aria-label="Inspect Peugeot 208 Rally4">
+            <img src="./photography/rallypeugeot208.jpg" width="400" height="225" alt="Peugeot 208 Rally4 PH Sport" loading="lazy" />
+            <span class="os-fan-caption">#12 · Peugeot 208 Rally4</span>
+          </button>
+          <button type="button" class="os-fan-card" data-fan="0" data-ar="classic" data-frame-slot="10"
+            role="listitem" aria-label="Inspect Toyota GR Yaris Gazoo Racing">
+            <img src="./photography/rallygryaris.jpg" width="350" height="280" alt="Toyota GR Yaris Gazoo Racing" loading="lazy" />
+            <span class="os-fan-caption">#10 · GR Yaris Gazoo Racing</span>
+          </button>
+          <button type="button" class="os-fan-card" data-fan="1" data-ar="wide" data-frame-slot="11"
+            role="listitem" aria-label="Inspect Subaru WRX STI Hawkeye">
+            <img src="./photography/rallyhawkeye.jpg" width="400" height="225" alt="Subaru WRX STI Hawkeye" loading="lazy" />
+            <span class="os-fan-caption">#11 · Subaru WRX Hawkeye</span>
+          </button>
+          <button type="button" class="os-fan-card" data-fan="2" data-ar="portrait" data-frame-slot="04"
+            role="listitem" aria-label="Inspect Lakefront and Misty Peaks">
+            <img src="./photography/viewdanau.jpeg" width="260" height="390" alt="Lakefront and Misty Peaks" loading="lazy" />
+            <span class="os-fan-caption">#04 · Danau Toba Peaks</span>
+          </button>
+          <button type="button" class="os-fan-card" data-fan="3" data-ar="portrait" data-frame-slot="02"
+            role="listitem" aria-label="Inspect City Lights of Medan">
+            <img src="./photography/citylightmedan.jpeg" width="260" height="390" alt="City Lights of Medan" loading="lazy" />
+            <span class="os-fan-caption">#02 · Medan After Hours</span>
+          </button>
+        </div>
+
+        <p class="os-socials-sub">Follow Ahmad beyond the screen</p>
+
+        <nav class="os-socials-links" aria-label="Social and portfolio links">
+          <a href="https://www.instagram.com/mattdevries__/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+          <a href="https://github.com/Mattazz44" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution" target="_blank"
+            rel="noopener noreferrer">LINKEDIN</a>
+          <a href="mailto:hasbinasutionahmadfauzi@gmail.com">EMAIL</a>
+          <a href="./projects.html">ON SCREEN</a>
+        </nav>
       </div>
     </section>
   </main>
 
-  <!-- Minimal Retro Footer with Safe Floating Button Clearance -->
-  <footer class="relative z-10 border-t-4 border-[#9EF01A] bg-[#0B160D] pt-8 pb-20 sm:pb-20">
-    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs">
-      <p class="font-pixel-ui text-[#D4E8D4]">
-        PIXEL VIEWFINDER // PHOTO ARCHIVE // BOGOR, INDONESIA
-      </p>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="./index.html?skipIntro=1"
-          class="font-pixel-ui text-[#9EF01A] underline underline-offset-4 hover:text-white">
-          &#9668; BACK TO DEV PORTFOLIO
-        </a>
-        <a href="#heading-photo-archive" data-photo-warp-top
-          class="font-pixel-ui text-[#FFD60A] underline underline-offset-4 hover:text-white">
-          BACK TO TOP
-        </a>
+  <!-- ======================================================================
+       SECTION 5: VISOR-GOLD FRAMED, SCULPTED & WING-NOTCHED DARK FOOTER
+       ====================================================================== -->
+  <footer id="footer" class="os-masked-footer" data-nav-tone="dark" aria-labelledby="footer-heading">
+    <div class="os-footer-crown-bridge" aria-hidden="true"></div>
+
+    <div class="os-footer-shell">
+      <svg class="os-footer-topo" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-80 180 C240 60 520 340 860 190 C1140 70 1320 260 1540 160" stroke="#FACC15" stroke-width="1.2" fill="none" />
+        <path d="M-80 410 C310 290 610 560 980 390 C1230 280 1370 480 1540 370" stroke="#FACC15" stroke-width="1.2" fill="none" />
+        <path d="M-80 610 C280 510 640 690 1020 560 C1280 480 1410 620 1540 540" stroke="#FACC15" stroke-width="1.2" fill="none" />
+      </svg>
+
+      <div class="os-footer-inner">
+        <div class="os-footer-head">
+          <svg class="os-footer-sig" viewBox="36 0 236 222" aria-hidden="true">
+            <path id="os-footer-sig-path"
+              d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196 C 239,195 250,190 258,187" />
+          </svg>
+          <h2 id="footer-heading" class="os-footer-h2">
+            ALWAYS <span class="gold-serif">BRINGING</span><br />THE <span class="gold-serif">CRAFT.</span>
+          </h2>
+        </div>
+
+        <div class="os-footer-stage">
+          <!-- Monochrome Gold Marquee Passing BEHIND the Centerpiece 3D Visor! -->
+          <div class="os-footer-marquee" aria-hidden="true">
+            <div class="os-footer-marquee-track">
+              <div class="os-footer-marquee-chunk">
+                <span>FIA APRC SUMUT</span>
+                <span>35MM ARCHIVE</span>
+                <span>DANAU TOBA</span>
+                <span>IPB UNIVERSITY</span>
+                <span>SAMOSIR</span>
+                <span>MEDAN NIGHTS</span>
+              </div>
+              <div class="os-footer-marquee-chunk">
+                <span>FIA APRC SUMUT</span>
+                <span>35MM ARCHIVE</span>
+                <span>DANAU TOBA</span>
+                <span>IPB UNIVERSITY</span>
+                <span>SAMOSIR</span>
+                <span>MEDAN NIGHTS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="os-footer-col">
+            <span class="footer-col-label">PAGES</span>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./projects.html">On Screen</a></li>
+              <li><a href="#os-editorial-spine">Off Screen</a></li>
+              <li><a href="#personal-archives">Archives (19)</a></li>
+              <li><a href="./document/CV_Ahmad_Fauzi_Hasbi_Nasution_Frontend_v2%20(1).pdf" download
+                  class="os-footer-gold-link">Download CV ↗</a></li>
+            </ul>
+          </div>
+
+          <!-- Centerpiece Interactive 3D SVG X-Men Cyclops Visor + Foreground Gold CTA -->
+          <div class="os-footer-center">
+            <button id="footer-visor-btn" type="button" class="footer-visor-btn" aria-pressed="false"
+              aria-label="Interactive 3D X-Men Cyclops Visor. Tilt or click to pulse ruby quartz lens.">
+              <div id="footer-visor-3d" class="footer-visor-3d">
+                <svg id="footer-visor-svg" class="footer-visor-svg" viewBox="0 0 420 240" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" role="img"
+                  aria-label="3D Metallic Gold &amp; Ruby Quartz X-Men Cyclops Visor">
+                  <defs>
+                    <linearGradient id="vGoldTop" x1="0" y1="0" x2="1" y2="0.45">
+                      <stop offset="0%" stop-color="#854D0E" />
+                      <stop offset="18%" stop-color="#FACC15" />
+                      <stop offset="48%" stop-color="#FEF08A" />
+                      <stop offset="76%" stop-color="#EAB308" />
+                      <stop offset="100%" stop-color="#713F12" />
+                    </linearGradient>
+                    <linearGradient id="vGoldBody" x1="0.1" y1="0" x2="0.9" y2="1">
+                      <stop offset="0%" stop-color="#CA8A04" />
+                      <stop offset="32%" stop-color="#FACC15" />
+                      <stop offset="65%" stop-color="#D97706" />
+                      <stop offset="100%" stop-color="#78350F" />
+                    </linearGradient>
+                    <linearGradient id="vGoldRim" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#713F12" />
+                      <stop offset="25%" stop-color="#FDE047" />
+                      <stop offset="50%" stop-color="#FEF9C3" />
+                      <stop offset="75%" stop-color="#FACC15" />
+                      <stop offset="100%" stop-color="#713F12" />
+                    </linearGradient>
+                    <linearGradient id="vNavyMetal" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#23375E" />
+                      <stop offset="50%" stop-color="#111E38" />
+                      <stop offset="100%" stop-color="#070E1C" />
+                    </linearGradient>
+                    <linearGradient id="vRubyLens" x1="0" y1="0.5" x2="1" y2="0.5">
+                      <stop offset="0%" stop-color="#7F1D1D" />
+                      <stop offset="20%" stop-color="#DC2626" />
+                      <stop offset="50%" stop-color="#FF5B5B" />
+                      <stop offset="80%" stop-color="#DC2626" />
+                      <stop offset="100%" stop-color="#7F1D1D" />
+                    </linearGradient>
+                    <linearGradient id="vRubyCore" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#EF4444" stop-opacity="0" />
+                      <stop offset="25%" stop-color="#FCA5A5" stop-opacity="0.88" />
+                      <stop offset="50%" stop-color="#FFF1F2" stop-opacity="1" />
+                      <stop offset="75%" stop-color="#FCA5A5" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#EF4444" stop-opacity="0" />
+                    </linearGradient>
+                    <radialGradient id="vFloorGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34" />
+                      <stop offset="55%" stop-color="#FACC15" stop-opacity="0.09" />
+                      <stop offset="100%" stop-color="#0A1428" stop-opacity="0" />
+                    </radialGradient>
+                    <filter id="vRubyBlur" x="-30%" y="-80%" width="160%" height="260%">
+                      <feGaussianBlur stdDeviation="8" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <clipPath id="vLensClip">
+                      <path
+                        d="M 86,104 C 138,94 282,94 334,104 C 344,106 346,120 334,124 C 282,134 138,134 86,124 C 74,120 76,106 86,104 Z" />
+                    </clipPath>
+                  </defs>
+
+                  <ellipse id="visor-floor-shadow" cx="210" cy="212" rx="146" ry="18" fill="url(#vFloorGlow)" />
+                  <g id="visor-depth-arms">
+                    <path d="M 46,96 L 94,66 L 116,74 L 64,122 Z" fill="url(#vNavyMetal)" stroke="#334E7D" stroke-width="1.2" />
+                    <path d="M 374,96 L 326,66 L 304,74 L 356,122 Z" fill="url(#vNavyMetal)" stroke="#334E7D" stroke-width="1.2" />
+                    <path d="M 30,96 C 30,84 44,78 58,82 L 66,136 C 48,140 32,132 30,118 Z" fill="url(#vGoldBody)" stroke="#FEF08A" stroke-opacity="0.45" stroke-width="1.1" />
+                    <path d="M 390,96 C 390,84 376,78 362,82 L 354,136 C 372,140 388,132 390,118 Z" fill="url(#vGoldBody)" stroke="#FEF08A" stroke-opacity="0.45" stroke-width="1.1" />
+                    <ellipse cx="45" cy="110" rx="8" ry="12" fill="#0B1325" stroke="#FACC15" stroke-width="1.4" />
+                    <ellipse cx="375" cy="110" rx="8" ry="12" fill="#0B1325" stroke="#FACC15" stroke-width="1.4" />
+                    <rect x="42" y="106" width="6" height="8" rx="2" fill="#EF4444" />
+                    <rect x="372" y="106" width="6" height="8" rx="2" fill="#EF4444" />
+                  </g>
+                  <g id="visor-main-chassis">
+                    <path d="M 52,130 C 110,152 162,158 186,158 C 198,158 202,148 210,148 C 218,148 222,158 234,158 C 258,158 310,152 368,130 L 358,144 C 302,164 256,169 232,169 C 220,169 216,159 210,159 C 204,159 200,169 188,169 C 164,169 118,164 62,144 Z" fill="#713F12" />
+                    <path d="M 50,92 C 118,64 302,64 370,92 C 378,96 378,128 368,134 C 312,154 258,160 234,160 C 222,160 218,148 210,148 C 202,148 198,160 186,160 C 162,160 108,154 52,134 C 42,128 42,96 50,92 Z" fill="url(#vGoldBody)" stroke="url(#vGoldRim)" stroke-width="1.8" />
+                    <path d="M 60,92 C 122,68 298,68 360,92 C 300,82 120,82 60,92 Z" fill="url(#vGoldTop)" opacity="0.92" />
+                    <path d="M 74,102 C 130,90 290,90 346,102 C 357,104 358,123 346,127 C 290,139 130,139 74,127 C 62,123 63,104 74,102 Z" fill="#060B17" stroke="#422006" stroke-width="2" />
+                  </g>
+                  <g id="visor-ruby-layer">
+                    <path d="M 86,104 C 138,94 282,94 334,104 C 344,106 346,120 334,124 C 282,134 138,134 86,124 C 74,120 76,106 86,104 Z" fill="url(#vRubyLens)" filter="url(#vRubyBlur)" />
+                    <g clip-path="url(#vLensClip)">
+                      <rect id="visor-core-beam" x="80" y="109" width="260" height="8" rx="4" fill="url(#vRubyCore)" />
+                      <path id="visor-specular-sweep" d="M 150,90 L 188,90 L 160,140 L 122,140 Z" fill="#FFFFFF" opacity="0.28" />
+                    </g>
+                    <ellipse id="visor-surge-flare" class="visor-surge-flare" cx="210" cy="114" rx="164" ry="11" fill="url(#vRubyCore)" opacity="0.32" filter="url(#vRubyBlur)" />
+                  </g>
+                </svg>
+              </div>
+              <span id="footer-visor-hint" class="footer-visor-hint">VISOR MK-90 · TILT OR TAP</span>
+            </button>
+
+            <a href="mailto:hasbinasutionahmadfauzi@gmail.com" class="btn-gold">
+              <span>CONTACT ME</span>
+              <span class="arrow-ico" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="os-footer-col os-footer-col--right">
+            <span class="footer-col-label">FOLLOW ON</span>
+            <ul class="footer-links">
+              <li><a href="https://github.com/Mattazz44" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution" target="_blank"
+                  rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="mailto:hasbinasutionahmadfauzi@gmail.com">Email ↗</a></li>
+              <li><a href="https://wa.me/6285372817753" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sculpted Corner Wings Exposing Visor Gold Outer Frame -->
+      <div class="os-footer-wings">
+        <div class="os-footer-wing os-footer-wing--left">
+          <span>© 2026 AHMAD FAUZI HASBI NASUTION</span>
+        </div>
+        <div class="os-footer-wing os-footer-wing--right">
+          <a href="./index.html">HOME</a>
+          <a href="./projects.html">ON SCREEN</a>
+          <button id="back-top-btn" type="button">BACK TO TOP ↑</button>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Quick-Ascend Pixel Back To Top Button -->
-  <button id="photo-back-to-top" type="button" data-photo-warp-top aria-label="Scroll back to top of Photography Archive"
-    class="pixel-btn floating-back-to-top bg-[#0D0D0D] text-[#9EF01A] border-[#9EF01A] px-3 py-2 text-xs">
-    <span aria-hidden="true">&#9650;</span>
-    <span>BACK TO TOP</span>
-  </button>
+  <!-- EDITORIAL DARKROOM PHOTO INSPECT LIGHTBOX -->
+  <dialog id="os-lightbox" class="os-lightbox" aria-labelledby="os-lb-title">
+    <div class="os-lb-shell">
+      <header class="os-lb-head">
+        <div class="os-lb-head-left">
+          <span class="os-lb-visor-mark" aria-hidden="true"></span>
+          <span id="os-lb-slot" class="os-lb-slot">FRAME #06 (1 OF 19)</span>
+        </div>
+        <div class="os-lb-head-right">
+          <span class="os-lb-kbd-hint" aria-hidden="true">← → NAVIGATE · ESC CLOSE</span>
+          <button id="os-lb-close" type="button" class="os-lb-close-btn" aria-label="Close photo viewer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </header>
 
-  <!-- Fullscreen Lightbox Viewfinder Dialog (<dialog> supports Esc and focus trapping natively) -->
-  <dialog id="lightbox-dialog" aria-labelledby="lb-title" class="lightbox-dialog">
-    <div
-      class="border-b-4 border-white bg-[#0D0D0D] px-4 py-3 sm:px-5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span id="lb-slot-tag"
-          class="border-2 border-black bg-[#FFD60A] px-2.5 py-0.5 font-pixel-ui text-xs font-bold text-[#0D0D0D]">
-          SLOT 01 / 09
-        </span>
-        <span class="font-pixel-ui text-xs text-[#9EF01A]">PIXEL VIEWFINDER</span>
-      </div>
-      <button id="lb-close-btn" type="button" aria-label="Close lightbox viewer"
-        class="pixel-btn pixel-btn-mini bg-[#D1005B] text-white border-white">
-        CLOSE [ESC]
-      </button>
-    </div>
+      <div class="os-lb-body">
+        <div id="os-lb-stage" class="os-lb-stage">
+          <span class="os-lb-corner os-lb-corner--tl" aria-hidden="true"></span>
+          <span class="os-lb-corner os-lb-corner--tr" aria-hidden="true"></span>
+          <span class="os-lb-corner os-lb-corner--bl" aria-hidden="true"></span>
+          <span class="os-lb-corner os-lb-corner--br" aria-hidden="true"></span>
 
-    <div class="flex flex-col md:flex-row items-stretch max-h-[calc(95vh-118px)] overflow-y-auto bg-[#0D0D0D]">
-      <!-- Flexible Proportional Image Display Frame (Fits portrait tightly & caps landscape at 55%) -->
-      <div id="lb-stage"
-        class="lightbox-stage w-fit max-w-full md:max-w-[55%] mx-auto md:mx-0 shrink-0 bg-black border-2 border-zinc-800 flex items-center justify-center p-2 sm:p-3">
-        <div id="lb-placeholder" class="flex flex-col items-center justify-center gap-3 p-6 text-center">
-          <svg width="64" height="54" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg"
-            shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="5" y="1" width="6" height="2" fill="#FFD60A" />
-            <rect x="1" y="3" width="14" height="10" fill="#1C3823" />
-            <rect x="2" y="4" width="12" height="8" fill="#0D0D0D" />
-            <rect x="5" y="5" width="6" height="6" fill="#9EF01A" />
-            <rect x="6" y="6" width="4" height="4" fill="#081C15" />
-            <rect x="7" y="7" width="2" height="2" fill="#FF006E" />
-            <rect x="11" y="5" width="2" height="1" fill="#FFD60A" />
-          </svg>
-          <p id="lb-placeholder-label" class="font-pixel-ui text-xs sm:text-sm font-bold text-[#9EF01A]">
-            LOADING VIEWFINDER FRAME...
-          </p>
-          <p id="lb-placeholder-file" class="font-mono-body text-xs text-[#B8C4D4]">
-            ./photography/kuil.jpeg
-          </p>
+          <button id="os-lb-stage-prev" type="button" class="os-lb-stage-arrow os-lb-stage-arrow--prev"
+            aria-label="Previous photo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <img id="os-lb-img" src="" alt="" />
+
+          <button id="os-lb-stage-next" type="button" class="os-lb-stage-arrow os-lb-stage-arrow--next"
+            aria-label="Next photo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
         </div>
 
-        <img id="lb-image" src="" alt="" hidden
-          class="object-contain max-h-[75vh] w-auto max-w-full block border-2 border-white shadow-[4px_4px_0_#000]" />
-      </div>
+        <aside class="os-lb-info">
+          <div class="os-lb-info-scroll">
+            <span id="os-lb-cat" class="os-lb-cat"></span>
+            <h2 id="os-lb-title" class="os-lb-title"></h2>
 
-      <!-- Shot Story & Telemetry Sidebar -->
-      <div class="flex-1 min-w-0 bg-[#151515] p-5 sm:p-6 flex flex-col justify-between gap-5">
-        <div>
-          <div class="flex flex-wrap gap-2">
-            <span id="lb-category"
-              class="border-2 border-black bg-[#D1005B] px-2.5 py-0.5 font-pixel-ui text-xs font-bold text-white">
-              STREET
-            </span>
-            <span id="lb-location"
-              class="border border-[#7CC6FE] bg-[#0D0D0D] px-2.5 py-0.5 font-pixel-ui text-xs text-[#7CC6FE]">
-              Bogor, ID
-            </span>
+            <dl class="os-lb-specs">
+              <div class="os-lb-spec-row">
+                <dt>LOCATION</dt>
+                <dd id="os-lb-loc" class="os-lb-loc"></dd>
+              </div>
+              <div class="os-lb-spec-row">
+                <dt>CAMERA NOTES</dt>
+                <dd id="os-lb-exif" class="os-lb-exif"></dd>
+              </div>
+            </dl>
+
+            <p id="os-lb-story" class="os-lb-story"></p>
           </div>
 
-          <h2 id="lb-title" class="mt-4 font-pixel-ui text-lg sm:text-xl font-bold text-white leading-snug"></h2>
-          <p id="lb-exif" class="mt-2 font-mono-body text-xs text-[#FFD60A]"></p>
-
-          <div class="mt-4 border-t-2 border-[#2A2A2A] pt-4">
-            <p class="font-pixel-ui text-xs text-[#9EF01A]">FIELD NOTES</p>
-            <p id="lb-story" class="mt-2 text-sm leading-relaxed text-[#E5E7EB]"></p>
+          <div class="os-lb-nav">
+            <button id="os-lb-prev" type="button" class="os-lb-btn" aria-label="Previous photo">← Prev</button>
+            <span id="os-lb-counter" class="os-lb-counter" aria-live="polite">01 / 19</span>
+            <button id="os-lb-next" type="button" class="os-lb-btn" aria-label="Next photo">Next →</button>
           </div>
-        </div>
-
-        <p class="border-2 border-[#262626] bg-[#0D0D0D] px-3 py-2 font-pixel-ui text-[10px] text-[#B8C4D4]">
-          KEYS: LEFT / RIGHT ARROWS TO SWITCH // ESC TO CLOSE
-        </p>
+        </aside>
       </div>
-    </div>
-
-    <!-- Bottom Prev / Next Bar -->
-    <div class="border-t-4 border-[#262626] bg-[#0D0D0D] px-4 py-3 sm:px-5 flex items-center justify-between gap-3">
-      <button id="lb-prev-btn" type="button" class="pixel-btn bg-[#1C1C1C] text-white border-white text-xs sm:text-sm">
-        <span aria-hidden="true">&#9668;</span>
-        <span>PREV</span>
-      </button>
-
-      <span id="lb-counter" class="font-pixel-ui text-xs text-[#FFD60A]">01 / 09</span>
-
-      <button id="lb-next-btn" type="button" class="pixel-btn bg-[#9EF01A] text-[#081C15] text-xs sm:text-sm">
-        <span>NEXT</span>
-        <span aria-hidden="true">&#9658;</span>
-      </button>
     </div>
   </dialog>
 
-  <script>
-    (() => {
-      const announcer = document.getElementById("polite-announcer");
-      function announce(msg) {
-        if (!announcer) return;
-        announcer.textContent = "";
-        window.setTimeout(() => {
-          announcer.textContent = msg;
-        }, 20);
-      }
-
-      // Web Audio API 8-bit synthesizer (boosted master bus: osc + white-noise camera FX)
-      const SoundFX = {
-        ctx: null,
-        compressor: null,
-        oscMaster: null,
-        noiseMaster: null,
-        oscMasterGainValue: 0.55,
-        noiseMasterGainValue: 0.8,
-        lastFocusAt: 0,
-        enabled: true,
-
-        ensureContext() {
-          if (!this.enabled) return null;
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          if (!this.ctx) {
-            this.ctx = new AudioCtx();
-            this.compressor = this.ctx.createDynamicsCompressor();
-            this.compressor.threshold.setValueAtTime(-6, this.ctx.currentTime);
-            this.compressor.knee.setValueAtTime(10, this.ctx.currentTime);
-            this.compressor.ratio.setValueAtTime(6, this.ctx.currentTime);
-            this.compressor.attack.setValueAtTime(0.002, this.ctx.currentTime);
-            this.compressor.release.setValueAtTime(0.12, this.ctx.currentTime);
-            this.compressor.connect(this.ctx.destination);
-
-            this.oscMaster = this.ctx.createGain();
-            this.oscMaster.gain.setValueAtTime(this.oscMasterGainValue, this.ctx.currentTime);
-            this.oscMaster.connect(this.compressor);
-
-            this.noiseMaster = this.ctx.createGain();
-            this.noiseMaster.gain.setValueAtTime(this.noiseMasterGainValue, this.ctx.currentTime);
-            this.noiseMaster.connect(this.compressor);
-          }
-          if (this.ctx.state === "suspended") {
-            this.ctx.resume().catch(() => { });
-          }
-          return this.ctx;
-        },
-
-        playTone(freqStart, freqEnd, durationSec, type = "square", delaySec = 0, peakGain = 0.065) {
-          const ctx = this.ensureContext();
-          if (!ctx) return;
-
-          const startAt = ctx.currentTime + delaySec;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          const boostedGain = Math.min(0.95, Math.max(0.28, peakGain * 6.5));
-
-          osc.type = type;
-          osc.frequency.setValueAtTime(freqStart, startAt);
-          if (freqEnd !== freqStart) {
-            osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd, 40), startAt + durationSec);
-          }
-
-          gain.gain.setValueAtTime(0.0001, startAt);
-          gain.gain.linearRampToValueAtTime(boostedGain, startAt + 0.008);
-          gain.gain.exponentialRampToValueAtTime(0.0001, startAt + durationSec);
-
-          osc.connect(gain);
-          gain.connect(this.oscMaster || ctx.destination);
-          osc.start(startAt);
-          osc.stop(startAt + durationSec + 0.02);
-        },
-
-        createNoiseBuffer(ctx, durationSec) {
-          const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
-          const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < sampleCount; i += 1) {
-            data[i] = Math.random() * 2 - 1;
-          }
-          return buffer;
-        },
-
-        playBlip() {
-          this.playTone(620, 920, 0.055, "square", 0, 0.075);
-        },
-
-        playFocusBeep() {
-          // Crisp autofocus camera beep-beep on card hover
-          if (!this.enabled) return;
-          const now = Date.now();
-          if (now - this.lastFocusAt < 110) return;
-          this.lastFocusAt = now;
-          this.playTone(1720, 1720, 0.026, "square", 0, 0.055);
-          this.playTone(2180, 2180, 0.032, "square", 0.034, 0.06);
-        },
-
-        playCameraShutter() {
-          // Sharp mechanical retro shutter ("set-klik!") boosted via noiseMaster
-          const ctx = this.ensureContext();
-          if (!ctx) return;
-
-          const t0 = ctx.currentTime;
-
-          // Curtain release 1 ("set!"): ~35ms high-bandpass white/pink noise burst (2500Hz–4000Hz)
-          const curtainSrc = ctx.createBufferSource();
-          curtainSrc.buffer = this.createNoiseBuffer(ctx, 0.036);
-          const curtainFilter = ctx.createBiquadFilter();
-          curtainFilter.type = "bandpass";
-          curtainFilter.Q.value = 1.6;
-          curtainFilter.frequency.setValueAtTime(3600, t0);
-          curtainFilter.frequency.exponentialRampToValueAtTime(2600, t0 + 0.035);
-
-          const curtainGain = ctx.createGain();
-          curtainGain.gain.setValueAtTime(0.001, t0);
-          curtainGain.gain.linearRampToValueAtTime(0.82, t0 + 0.004);
-          curtainGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.035);
-
-          curtainSrc.connect(curtainFilter);
-          curtainFilter.connect(curtainGain);
-          curtainGain.connect(this.noiseMaster || ctx.destination);
-          curtainSrc.start(t0);
-          curtainSrc.stop(t0 + 0.038);
-
-          // Mirror return / second click ("klik!"): after 45ms delay, ~50ms crisp 1800Hz click
-          const t1 = t0 + 0.045;
-          const clickSrc = ctx.createBufferSource();
-          clickSrc.buffer = this.createNoiseBuffer(ctx, 0.05);
-          const clickFilter = ctx.createBiquadFilter();
-          clickFilter.type = "bandpass";
-          clickFilter.Q.value = 3.2;
-          clickFilter.frequency.setValueAtTime(1800, t1);
-
-          const clickGain = ctx.createGain();
-          clickGain.gain.setValueAtTime(0.001, t1);
-          clickGain.gain.linearRampToValueAtTime(0.85, t1 + 0.003);
-          clickGain.gain.exponentialRampToValueAtTime(0.0001, t1 + 0.05);
-
-          clickSrc.connect(clickFilter);
-          clickFilter.connect(clickGain);
-          clickGain.connect(this.noiseMaster || ctx.destination);
-          clickSrc.start(t1);
-          clickSrc.stop(t1 + 0.052);
-
-          // Crisp mechanical ping backing the 1800Hz shutter click
-          this.playTone(1800, 760, 0.048, "square", 0.045, 0.085);
-        },
-
-        playPhotoSlide() {
-          // Photo paper / film card slide sound ("ssshh-slap!") on PREV / NEXT
-          const ctx = this.ensureContext();
-          if (!ctx) return;
-
-          const now = ctx.currentTime;
-          const slideSrc = ctx.createBufferSource();
-          slideSrc.buffer = this.createNoiseBuffer(ctx, 0.145);
-
-          // Bandpass frequency sweep: 800Hz -> 2400Hz -> 900Hz
-          const sweepFilter = ctx.createBiquadFilter();
-          sweepFilter.type = "bandpass";
-          sweepFilter.Q.value = 1.3;
-          sweepFilter.frequency.setValueAtTime(800, now);
-          sweepFilter.frequency.exponentialRampToValueAtTime(2400, now + 0.068);
-          sweepFilter.frequency.exponentialRampToValueAtTime(900, now + 0.14);
-
-          const slideGain = ctx.createGain();
-          slideGain.gain.setValueAtTime(0.001, now);
-          slideGain.gain.linearRampToValueAtTime(0.76, now + 0.022);
-          slideGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-
-          slideSrc.connect(sweepFilter);
-          sweepFilter.connect(slideGain);
-          slideGain.connect(this.noiseMaster || ctx.destination);
-          slideSrc.start(now);
-          slideSrc.stop(now + 0.145);
-
-          // Crisp card-tap at end of slide (~105ms)
-          this.playTone(460, 190, 0.032, "triangle", 0.105, 0.075);
-        },
-
-        playWarpUp() {
-          // Retro upward "whoosh-blip!" ascending sweep + crisp arpeggio
-          this.playTone(320, 1280, 0.22, "triangle", 0, 0.075);
-          [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((freq, i) => {
-            this.playTone(freq, freq * 1.03, 0.075, "square", i * 0.045, 0.075);
-          });
-        },
-
-        playTeleportWarp() {
-          // Crisp 8-bit teleport chime for cross-page Pixel Block Mosaic Wipe
-          const notes = [440, 587.33, 783.99, 1046.5, 1567.98];
-          notes.forEach((f, i) => {
-            this.playTone(f, f * 1.18, i === notes.length - 1 ? 0.16 : 0.055, i % 2 === 0 ? "square" : "triangle", i * 0.045, 0.085);
-          });
-        }
-      };
-
-      const sfxToggleBtn = document.getElementById("sfx-toggle-btn");
-      if (sfxToggleBtn) {
-        sfxToggleBtn.addEventListener("click", () => {
-          SoundFX.enabled = !SoundFX.enabled;
-          sfxToggleBtn.textContent = SoundFX.enabled ? "SFX: ON" : "SFX: OFF";
-          sfxToggleBtn.setAttribute("aria-pressed", String(SoundFX.enabled));
-          if (SoundFX.enabled) SoundFX.playBlip();
-          announce(SoundFX.enabled ? "8-bit camera sound enabled." : "8-bit camera sound muted.");
-        });
-      }
-
-      // 9 Verified Photo Archive Slots (All 9 active frames loaded from ./photography/)
-      const photoSlots = [
-        {
-          slot: "01",
-          src: "./photography/kuil.jpeg",
-          filename: "kuil.jpeg",
-          category: "street",
-          categoryLabel: "STREET",
-          title: "VIHARA SETIA BUDI",
-          location: "Medan, North Sumatra",
-          exif: "35MM // DAYLIGHT // LOW-ANGLE",
-          story: "Low-angle architectural shot of Vihara Setia Budi in Medan, capturing the repeating curved pagoda tiers in vibrant red, gold, and sky-blue tones framed by natural foreground foliage under bright daylight."
-        },
-        {
-          slot: "02",
-          src: "./photography/citylightmedan.jpeg",
-          filename: "citylightmedan.jpeg",
-          category: "street",
-          categoryLabel: "STREET",
-          title: "CITY LIGHTS OF MEDAN",
-          location: "Lapangan Merdeka, Medan",
-          exif: "35MM // NIGHT SHOT // URBAN CONTRAST",
-          story: "Night street and architectural shot contrasting the warm-lit historic Medan Post Office building in the foreground against modern illuminated skyscrapers under the dark night sky."
-        },
-        {
-          slot: "03",
-          src: "./photography/sabana.jpeg",
-          filename: "sabana.jpeg",
-          category: "nature",
-          categoryLabel: "NATURE & LANDSCAPE",
-          title: "HIGHLANDS OF LAKE TOBA",
-          location: "Danau Toba, North Sumatra",
-          exif: "35MM // DAYLIGHT // LANDSCAPE",
-          story: "Scenic landscape photograph of rolling green savanna hills around Lake Toba framed by pine foliage in the foreground and towering cumulus clouds under a crisp blue sky."
-        },
-        {
-          slot: "04",
-          src: "./photography/viewdanau.jpeg",
-          filename: "viewdanau.jpeg",
-          category: "nature",
-          categoryLabel: "NATURE & LANDSCAPE",
-          title: "LAKEFRONT & MISTY PEAKS",
-          location: "Danau Toba, North Sumatra",
-          exif: "35MM // DAYLIGHT // LAYERED VIEW",
-          story: "Layered lakeside landscape composition featuring the diagonal concrete embankment in the foreground, calm waters in the midground, and cloud-draped green mountains rising in the distance."
-        },
-        {
-          slot: "05",
-          src: "./photography/tanoponggol.jpeg",
-          filename: "tanoponggol.jpeg",
-          category: "nature",
-          categoryLabel: "NATURE & LANDSCAPE",
-          title: "TANO PONGGOL CANAL CURVE",
-          location: "Tano Ponggol, Samosir – North Sumatra",
-          exif: "35MM // DAYLIGHT // LEADING LINES",
-          story: "Wide elevated perspective of the Tano Ponggol canal curve in Lake Toba, using the sweeping white-and-red embankment as a strong leading line toward the deep blue waters and distant mountain ridges."
-        },
-        {
-          slot: "06",
-          src: "./photography/rallyhyundai.jpeg",
-          filename: "rallyhyundai.jpeg",
-          category: "motorsport",
-          categoryLabel: "MOTORSPORT",
-          title: "HYUNDAI RALLY SPEC // FIA APRC",
-          location: "Sumatera Utara, Indonesia",
-          exif: "35MM // FAST SHUTTER // FIA APRC SUMUT",
-          story: "High-speed motorsport action shot capturing a Hyundai rally machine tearing through the gravel stage during the FIA Asia-Pacific Rally Championship (APRC) in North Sumatra."
-        },
-        {
-          slot: "07",
-          src: "./photography/rallyskoda.jpeg",
-          filename: "rallyskoda.jpeg",
-          category: "motorsport",
-          categoryLabel: "MOTORSPORT",
-          title: "SKODA RALLY STAGE // FIA APRC",
-          location: "Sumatera Utara, Indonesia",
-          exif: "35MM // ACTION PANNING // FIA APRC SUMUT",
-          story: "Dynamic trackside capture of a Skoda rally car kicking up dust and gravel on a technical corner at the FIA APRC North Sumatra rally event."
-        },
-        {
-          slot: "08",
-          src: "./photography/rallysubaru.jpeg",
-          filename: "rallysubaru.jpeg",
-          category: "motorsport",
-          categoryLabel: "MOTORSPORT",
-          title: "SUBARU RALLY LEGACY // FIA APRC",
-          location: "Sumatera Utara, Indonesia",
-          exif: "35MM // DIRT STAGE // FIA APRC SUMUT",
-          story: "Trackside rally photography featuring a Subaru rally car charging across the rugged dirt terrain of the FIA Asia-Pacific Rally Championship in North Sumatra."
-        },
-        {
-          slot: "09",
-          src: "./photography/rallyyaris.jpeg",
-          filename: "rallyyaris.jpeg",
-          category: "motorsport",
-          categoryLabel: "MOTORSPORT",
-          title: "TOYOTA YARIS RALLY // FIA APRC",
-          location: "Sumatera Utara, Indonesia",
-          exif: "35MM // HIGH SPEED // FIA APRC SUMUT",
-          story: "Crisp action frame of a Toyota Yaris rally contender navigating the high-intensity special stage during the FIA APRC Sumatera Utara."
-        }
-      ];
-
-      const galleryGrid = document.getElementById("gallery-grid");
-      const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
-      const shotCountLabel = document.getElementById("shot-count-label");
-      const loadedMap = new Map();
-      const cardElements = [];
-
-      const categoryNames = {
-        all: "ALL SHOTS",
-        street: "STREET",
-        nature: "NATURE & LANDSCAPE",
-        motorsport: "MOTORSPORT"
-      };
-
-      function buildGalleryCards() {
-        if (!galleryGrid) return;
-        galleryGrid.innerHTML = "";
-
-        photoSlots.forEach((shot, index) => {
-          const article = document.createElement("article");
-          article.className = "film-card";
-          article.setAttribute("data-category", shot.category);
-          article.setAttribute("data-slot", shot.slot);
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "film-trigger";
-          btn.setAttribute("data-open-shot", String(index));
-          btn.setAttribute("aria-label", `Inspect ${shot.title} (${shot.location})`);
-
-          // Top Sprocket Header
-          const sprocketBar = document.createElement("div");
-          sprocketBar.className = "flex items-center justify-between gap-2 border-b-2 border-[#262626] bg-[#101010] px-3 py-2";
-          sprocketBar.innerHTML = `
-            <span class="font-pixel-ui text-[11px] font-bold text-[#9EF01A]">FRAME #${shot.slot}</span>
-            <span class="font-pixel-ui text-[10px] text-[#B8C4D4]">${shot.categoryLabel}</span>
-          `;
-
-          // Viewport with Retro Camera Placeholder + Local Image + Hover Viewfinder Crosshairs
-          const viewport = document.createElement("div");
-          viewport.className = "film-viewport";
-
-          const placeholder = document.createElement("div");
-          placeholder.className = "slot-placeholder";
-          placeholder.innerHTML = `
-            <svg width="46" height="38" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
-              <rect x="5" y="1" width="6" height="2" fill="#FFD60A" />
-              <rect x="1" y="3" width="14" height="10" fill="#1C3823" />
-              <rect x="2" y="4" width="12" height="8" fill="#0D0D0D" />
-              <rect x="5" y="5" width="6" height="6" fill="#9EF01A" />
-              <rect x="6" y="6" width="4" height="4" fill="#081C15" />
-              <rect x="7" y="7" width="2" height="2" fill="#FF006E" />
-              <rect x="11" y="5" width="2" height="1" fill="#FFD60A" />
-            </svg>
-            <span class="border-2 border-[#9EF01A] bg-[#0B160D] px-2.5 py-1 font-pixel-ui text-[11px] font-bold text-[#9EF01A]">
-              FRAME ${shot.slot} // SIGNAL UNAVAILABLE
-            </span>
-            <span class="font-mono-body text-[11px] text-[#B8C4D4]">
-              ${shot.filename}
-            </span>
-          `;
-
-          const img = document.createElement("img");
-          img.src = shot.src;
-          img.alt = `${shot.title} — ${shot.location}`;
-          img.className = "photo-img object-cover object-center";
-          img.loading = "eager";
-
-          function handleImgLoaded() {
-            if (img.naturalWidth > 0) {
-              loadedMap.set(shot.slot, true);
-              img.classList.add("is-loaded");
-              img.hidden = false;
-              placeholder.hidden = true;
-            }
-          }
-
-          function handleImgError() {
-            loadedMap.set(shot.slot, false);
-            img.hidden = true;
-            img.classList.remove("is-loaded");
-            placeholder.hidden = false;
-          }
-
-          img.addEventListener("load", handleImgLoaded);
-          img.addEventListener("error", handleImgError);
-          if (img.complete) {
-            if (img.naturalWidth > 0) {
-              handleImgLoaded();
-            } else {
-              handleImgError();
-            }
-          }
-
-          const vfOverlay = document.createElement("div");
-          vfOverlay.className = "vf-overlay";
-          vfOverlay.setAttribute("aria-hidden", "true");
-          vfOverlay.innerHTML = `
-            <span class="vf-corner vf-tl">[ + ]</span>
-            <span class="vf-corner vf-tr">[ + ]</span>
-            <span class="vf-center-reticle">[ + ]</span>
-            <span class="vf-corner vf-bl">[ + ]</span>
-            <span class="vf-corner vf-br">[ + ]</span>
-          `;
-
-          viewport.appendChild(placeholder);
-          viewport.appendChild(img);
-          viewport.appendChild(vfOverlay);
-
-          // Card Footer Metadata Badges
-          const footer = document.createElement("div");
-          footer.className = "flex flex-1 flex-col justify-between gap-3 p-4";
-          footer.innerHTML = `
-            <h2 class="font-pixel-ui text-sm sm:text-base font-bold text-white leading-snug">
-              ${shot.title}
-            </h2>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-[#262626]">
-              <span class="inline-flex items-center gap-1.5 border border-[#7CC6FE] bg-[#0D0D0D] px-2 py-0.5 font-pixel-ui text-[10px] text-[#7CC6FE]">
-                <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor" aria-hidden="true">
-                  <rect x="2" y="1" width="6" height="6" />
-                  <rect x="4" y="3" width="2" height="2" fill="#0D0D0D" />
-                  <rect x="3" y="7" width="4" height="2" />
-                  <rect x="4" y="9" width="2" height="2" />
-                </svg>
-                <span>${shot.location}</span>
-              </span>
-              <span class="border border-[#000000] bg-[#FFD60A] px-2 py-0.5 font-pixel-ui text-[10px] font-bold text-[#0D0D0D]">
-                ${shot.categoryLabel}
-              </span>
-            </div>
-          `;
-
-          btn.appendChild(sprocketBar);
-          btn.appendChild(viewport);
-          btn.appendChild(footer);
-
-          article.addEventListener("pointerenter", (event) => {
-            if (event.pointerType === "mouse") SoundFX.playFocusBeep();
-          });
-          btn.addEventListener("click", () => openLightbox(index));
-          article.appendChild(btn);
-          galleryGrid.appendChild(article);
-          cardElements.push(article);
-        });
-
-        triggerGalleryStagger();
-      }
-
-      const cameraFlashOverlay = document.getElementById("camera-flash-overlay");
-      let cameraFlashTimer = null;
-
-      function triggerCameraFlash() {
-        if (!cameraFlashOverlay || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        window.clearTimeout(cameraFlashTimer);
-        cameraFlashOverlay.classList.remove("is-flashing");
-        void cameraFlashOverlay.offsetWidth;
-        cameraFlashOverlay.classList.add("is-flashing");
-        cameraFlashTimer = window.setTimeout(() => {
-          cameraFlashOverlay.classList.remove("is-flashing");
-        }, 280);
-      }
-
-      function triggerGalleryStagger() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        let visibleIdx = 0;
-        cardElements.forEach((card) => {
-          card.classList.remove("is-card-pop");
-          if (card.hidden) return;
-          void card.offsetWidth;
-          card.style.setProperty("--card-delay", `${Math.min(visibleIdx * 55, 440)}ms`);
-          card.classList.add("is-card-pop");
-          visibleIdx += 1;
-        });
-      }
-
-      // Filter Logic
-      let activeFilter = "all";
-
-      function applyFilter(nextCategory) {
-        activeFilter = nextCategory;
-        filterBtns.forEach((btn) => {
-          const isMatch = btn.getAttribute("data-filter") === activeFilter;
-          btn.setAttribute("aria-pressed", String(isMatch));
-          if (isMatch) {
-            btn.classList.remove("btn-slate", "bg-[#1C1C1C]", "text-[#E5E7EB]", "border-[#4B5563]");
-            btn.classList.add("btn-pink", "bg-[#D1005B]", "text-white", "border-black");
-          } else {
-            btn.classList.remove("btn-pink", "bg-[#D1005B]", "text-white", "border-black");
-            btn.classList.add("btn-slate", "bg-[#1C1C1C]", "text-[#E5E7EB]", "border-[#4B5563]");
-          }
-        });
-
-        let visibleCount = 0;
-        cardElements.forEach((card) => {
-          const match = activeFilter === "all" || card.getAttribute("data-category") === activeFilter;
-          card.hidden = !match;
-          if (match) visibleCount += 1;
-        });
-
-        triggerGalleryStagger();
-
-        if (shotCountLabel) {
-          const padded = String(visibleCount).padStart(2, "0");
-          shotCountLabel.textContent = `FRAMES: ${padded} // ${categoryNames[activeFilter] || "ALL SHOTS"}`;
-        }
-        announce(`Showing ${visibleCount} photography slots for ${categoryNames[activeFilter] || "all shots"}.`);
-      }
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          SoundFX.playBlip();
-          applyFilter(btn.getAttribute("data-filter") || "all");
-        });
-      });
-
-      // Lightbox Dialog State & Controls
-      const lightboxDialog = document.getElementById("lightbox-dialog");
-      const lbCloseBtn = document.getElementById("lb-close-btn");
-      const lbPrevBtn = document.getElementById("lb-prev-btn");
-      const lbNextBtn = document.getElementById("lb-next-btn");
-      const lbSlotTag = document.getElementById("lb-slot-tag");
-      const lbTitle = document.getElementById("lb-title");
-      const lbCategory = document.getElementById("lb-category");
-      const lbLocation = document.getElementById("lb-location");
-      const lbExif = document.getElementById("lb-exif");
-      const lbStory = document.getElementById("lb-story");
-      const lbCounter = document.getElementById("lb-counter");
-      const lbImage = document.getElementById("lb-image");
-      const lbPlaceholder = document.getElementById("lb-placeholder");
-      const lbPlaceholderLabel = document.getElementById("lb-placeholder-label");
-      const lbPlaceholderFile = document.getElementById("lb-placeholder-file");
-
-      let currentIndex = 0;
-      let lastTriggerBtn = null;
-
-      function getFilteredIndices() {
-        const list = [];
-        photoSlots.forEach((slot, idx) => {
-          if (activeFilter === "all" || slot.category === activeFilter) {
-            list.push(idx);
-          }
-        });
-        return list.length ? list : [0];
-      }
-
-      function renderLightbox(index, slideDirection = 0) {
-        const shot = photoSlots[index];
-        if (!shot) return;
-        currentIndex = index;
-
-        const visibleIndices = getFilteredIndices();
-        const pos = Math.max(0, visibleIndices.indexOf(index));
-        const posLabel = `${String(pos + 1).padStart(2, "0")} / ${String(visibleIndices.length).padStart(2, "0")}`;
-
-        if (lbSlotTag) lbSlotTag.textContent = `SLOT ${shot.slot} / ${String(photoSlots.length).padStart(2, "0")}`;
-        if (lbTitle) lbTitle.textContent = shot.title;
-        if (lbCategory) lbCategory.textContent = shot.categoryLabel;
-        if (lbLocation) lbLocation.textContent = shot.location;
-        if (lbExif) lbExif.textContent = shot.exif;
-        if (lbStory) lbStory.textContent = shot.story;
-        if (lbCounter) lbCounter.textContent = posLabel;
-
-        const isImgReady = loadedMap.get(shot.slot) === true;
-        if (isImgReady && lbImage && lbPlaceholder) {
-          lbImage.src = shot.src;
-          lbImage.alt = `${shot.title} — ${shot.location}`;
-          lbImage.hidden = false;
-          lbPlaceholder.hidden = true;
-          lbImage.classList.remove("lb-anim-next", "lb-anim-prev");
-          if (slideDirection !== 0) {
-            void lbImage.offsetWidth;
-            lbImage.classList.add(slideDirection > 0 ? "lb-anim-next" : "lb-anim-prev");
-          }
-        } else if (lbImage && lbPlaceholder) {
-          lbImage.hidden = true;
-          lbPlaceholder.hidden = false;
-          if (lbPlaceholderLabel) {
-            lbPlaceholderLabel.textContent = `FRAME ${shot.slot} // SIGNAL UNAVAILABLE`;
-          }
-          if (lbPlaceholderFile) {
-            lbPlaceholderFile.textContent = `File expected: ${shot.src}`;
-          }
-        }
-      }
-
-      function openLightbox(index) {
-        if (!lightboxDialog) return;
-        lastTriggerBtn = document.querySelector(`[data-open-shot="${index}"]`);
-        SoundFX.playCameraShutter();
-        triggerCameraFlash();
-        renderLightbox(index, 0);
-        if (typeof lightboxDialog.showModal === "function") {
-          lightboxDialog.showModal();
-        } else {
-          lightboxDialog.setAttribute("open", "");
-        }
-        if (lbCloseBtn) lbCloseBtn.focus();
-      }
-
-      function stepLightbox(direction) {
-        const visibleIndices = getFilteredIndices();
-        const currentPos = visibleIndices.indexOf(currentIndex);
-        const startPos = currentPos === -1 ? 0 : currentPos;
-        const nextPos = (startPos + direction + visibleIndices.length) % visibleIndices.length;
-        SoundFX.playPhotoSlide();
-        renderLightbox(visibleIndices[nextPos], direction);
-      }
-
-      if (lbPrevBtn) lbPrevBtn.addEventListener("click", () => stepLightbox(-1));
-      if (lbNextBtn) lbNextBtn.addEventListener("click", () => stepLightbox(1));
-
-      if (lbCloseBtn && lightboxDialog) {
-        lbCloseBtn.addEventListener("click", () => {
-          SoundFX.playBlip();
-          if (typeof lightboxDialog.close === "function") lightboxDialog.close();
-        });
-
-        lightboxDialog.addEventListener("click", (event) => {
-          if (event.target === lightboxDialog && typeof lightboxDialog.close === "function") {
-            lightboxDialog.close();
-          }
-        });
-
-        lightboxDialog.addEventListener("close", () => {
-          if (lastTriggerBtn) lastTriggerBtn.focus();
-        });
-      }
-
-      document.addEventListener("keydown", (event) => {
-        if (!lightboxDialog || !lightboxDialog.open) return;
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          stepLightbox(-1);
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault();
-          stepLightbox(1);
-        }
-      });
-
-      // Pixel Block Mosaic Wipe (outro to index.html?skipIntro=1&fromWarp=1 + reverse dissolve when arriving fromWarp=1)
-      const pixelMosaicWipe = document.getElementById("pixel-mosaic-wipe");
-      let isMosaicWiping = false;
-
-      function populateMosaicGrid() {
-        if (!pixelMosaicWipe) return;
-        const total = 160;
-        const palette = ["#0D0D0D", "#0D0D0D", "#0D0D0D", "#0D0D0D", "#0D0D0D", "#9EF01A", "#FF006E", "#0D0D0D"];
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < total; i += 1) {
-          const cell = document.createElement("span");
-          cell.className = "mosaic-cell";
-          cell.style.backgroundColor = palette[(i * 5 + Math.floor(Math.random() * 4)) % palette.length];
-          cell.style.setProperty("--cell-delay", `${Math.floor(Math.random() * 270)}ms`);
-          frag.appendChild(cell);
-        }
-        pixelMosaicWipe.innerHTML = "";
-        pixelMosaicWipe.appendChild(frag);
-      }
-
-      (function handlePhotoMosaicArrival() {
-        const params = new URLSearchParams(window.location.search);
-        const fromWarp = params.get("fromWarp") === "1" || document.documentElement.dataset.fromWarp === "1";
-        delete document.documentElement.dataset.fromWarp;
-        document.documentElement.classList.remove("has-mosaic-unwipe");
-
-        if (params.has("fromWarp") && window.history && typeof window.history.replaceState === "function") {
-          params.delete("fromWarp");
-          const nextSearch = params.toString();
-          const cleanUrl = window.location.pathname + (nextSearch ? `?${nextSearch}` : "") + window.location.hash;
-          window.history.replaceState(null, "", cleanUrl);
-        }
-
-        if (!fromWarp || !pixelMosaicWipe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        populateMosaicGrid();
-        pixelMosaicWipe.classList.remove("is-wiping-out", "is-unwiping");
-        void pixelMosaicWipe.offsetWidth;
-        pixelMosaicWipe.classList.add("is-unwiping");
-        window.setTimeout(() => {
-          pixelMosaicWipe.classList.remove("is-unwiping");
-          pixelMosaicWipe.innerHTML = "";
-        }, 480);
-      })();
-
-      function runPhotoMosaicAndNavigate(targetUrl) {
-        if (isMosaicWiping) return;
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        SoundFX.playTeleportWarp();
-        if (reducedMotion || !pixelMosaicWipe) {
-          window.location.href = targetUrl;
-          return;
-        }
-        isMosaicWiping = true;
-        populateMosaicGrid();
-        pixelMosaicWipe.classList.remove("is-unwiping", "is-wiping-out");
-        void pixelMosaicWipe.offsetWidth;
-        pixelMosaicWipe.classList.add("is-wiping-out");
-        window.setTimeout(() => {
-          window.location.href = targetUrl;
-        }, 460);
-      }
-
-      // Back to dev portfolio link -> 16x10 Pixel Block Mosaic Wipe Outro (~460ms) -> ./index.html?skipIntro=1&fromWarp=1
-      document.querySelectorAll('a[href^="./index.html"]').forEach((link) => {
-        link.addEventListener("click", (event) => {
-          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-          event.preventDefault();
-          runPhotoMosaicAndNavigate("./index.html?skipIntro=1&fromWarp=1");
-        });
-      });
-
-      document.querySelectorAll(".pixel-prop-btn").forEach((propBtn) => {
-        propBtn.addEventListener("click", () => {
-          SoundFX.playFocusBeep();
-          propBtn.classList.remove("is-prop-boing");
-          void propBtn.offsetWidth;
-          propBtn.classList.add("is-prop-boing");
-          window.setTimeout(() => propBtn.classList.remove("is-prop-boing"), 380);
-        });
-      });
-
-      // Fixed 4px Pixel Scroll Progress Bar & Pixel CRT Warp BACK TO TOP
-      const photoScrollProgressBar = document.getElementById("photo-scroll-progress-bar");
-      const photoCrtWarp = document.getElementById("photo-crt-warp");
-      const photoBackToTop = document.getElementById("photo-back-to-top");
-      let photoWarpTimer = null;
-
-      function syncPhotoScrollHUD() {
-        const currentY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
-        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-        const ratio = Math.min(Math.max(currentY / maxScroll, 0), 1);
-
-        if (photoScrollProgressBar) {
-          photoScrollProgressBar.style.width = `${(ratio * 100).toFixed(1)}%`;
-        }
-        if (photoBackToTop) {
-          photoBackToTop.classList.toggle("is-visible", currentY > 220);
-        }
-      }
-
-      window.addEventListener("scroll", syncPhotoScrollHUD, { passive: true });
-      syncPhotoScrollHUD();
-
-      function triggerPhotoWarpToTop(event) {
-        if (event) event.preventDefault();
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        SoundFX.playWarpUp();
-
-        if (!reducedMotion && photoCrtWarp) {
-          photoCrtWarp.classList.remove("is-warping");
-          void photoCrtWarp.offsetWidth;
-          photoCrtWarp.classList.add("is-warping");
-          window.clearTimeout(photoWarpTimer);
-          photoWarpTimer = window.setTimeout(() => {
-            photoCrtWarp.classList.remove("is-warping");
-          }, 380);
-        }
-
-        window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
-      }
-
-      document.querySelectorAll("[data-photo-warp-top]").forEach((el) => {
-        el.addEventListener("click", triggerPhotoWarpToTop);
-      });
-
-      buildGalleryCards();
-    })();
-  </script>
+  <!-- Official GSAP, ScrollTrigger & Lenis CDNs + Modular JS -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/background.js"></script>
+  <script src="./js/interactions.js"></script>
+  <script src="./js/section-animations.js"></script>
+  <script src="./js/off-screen.js"></script>
 </body>
 
 </html>

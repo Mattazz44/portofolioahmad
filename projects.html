@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A1428" />
+  <meta name="description"
+    content="On Screen: GitHub engineering repositories, Figma UI/UX projects, LinkedIn competition honors, and AI certifications by Ahmad Fauzi Hasbi Nasution (IPB University)." />
+  <title>On Screen | Engineering, Design &amp; Honors | Ahmad Fauzi</title>
+
+  <!-- 90s X-Men Cyclops AF Emblem Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A1428'/%3E%3Cpath d='M5.5 23.5L11.5 8.5H15L20 23.5H16.8L15.7 20H10.1L8.9 23.5H5.5ZM11 17.2H14.8L12.9 11.7L11 17.2ZM19.5 8.5H27.5V11.3H22.6V14.7H26.6V17.4H22.6V23.5H19.5V8.5Z' fill='%23FACC15'/%3E%3Crect x='6' y='26' width='20' height='2.5' rx='1.25' fill='%23EF4444'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Matched 1:1 to Off Screen Editorial System -->
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/off-screen.css" />
+  <link rel="stylesheet" href="./css/on-screen.css" />
+</head>
+
+<body>
+  <!-- Continuous Global Active Topographic Background (Matches index.html!) -->
+  <canvas id="active-bg-canvas" class="global-active-bg" aria-hidden="true"></canvas>
+
+  <a href="#main-content" class="skip-link">Skip to On Screen archive</a>
+
+  <!-- ======================================================================
+       0. FLOATING NAVBAR & CURVED FULL-SCREEN MENU OVERLAY
+       ====================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-wordmark" aria-label="Ahmad Fauzi, return to main portfolio">
+        <span class="nav-wordmark-top">AHMAD</span>
+        <span class="nav-wordmark-bot">FAUZI</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="./photography.html" class="btn-gold btn-gold--nav">
+          <span class="nav-cv-label">OFF SCREEN</span>
+          <span class="arrow-ico" aria-hidden="true">↗</span>
+        </a>
+
+        <button id="menu-toggle" type="button" class="burger-btn" aria-expanded="false" aria-controls="menu-overlay"
+          aria-label="Toggle site menu">
+          <span class="burger-bars" aria-hidden="true">
+            <span class="burger-line burger-line--top"></span>
+            <span class="burger-line burger-line--bot"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Curved Full-Screen Suit Blue Menu Overlay (Active Route Marked with Ruby Optic Beam!) -->
+  <div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Primary navigation"
+    aria-hidden="true">
+    <div id="menu-backdrop" class="menu-backdrop"></div>
+
+    <div id="menu-curtain" class="menu-curtain" data-lenis-prevent>
+      <div class="menu-grid">
+        <div class="menu-collage-wrap">
+          <div class="menu-collage-2x2">
+            <a href="./index.html" class="menu-quad" data-quad="0" aria-label="Go to Home Portfolio">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="8" y="8" width="64" height="64" rx="14" stroke="rgba(250,204,21,0.22)" stroke-width="1.2"
+                  stroke-dasharray="4 4" />
+                <path d="M14 34C26 24 54 24 66 34V46C54 54 26 54 14 46V34Z" stroke="#FACC15" stroke-width="2.4"
+                  stroke-linejoin="round" />
+                <path d="M21 38C30 35 50 35 59 38V42C50 45 30 45 21 42V38Z" fill="#EF4444" />
+                <line x1="25" y1="40" x2="55" y2="40" stroke="#FFF1F2" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <span class="menu-quad-tag">01. Home</span>
+            </a>
+
+            <a href="#on-editorial-spine" class="menu-quad is-active" data-quad="1" aria-label="On Screen Top">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="11" y="16" width="58" height="44" rx="7" stroke="currentColor" stroke-width="2.2" />
+                <line x1="11" y1="27" x2="69" y2="27" stroke="rgba(244,246,250,0.28)" stroke-width="1.6" />
+                <rect x="17" y="20.5" width="12" height="2.6" rx="1.3" fill="#FACC15" />
+                <rect x="57" y="20.5" width="6" height="2.6" rx="1.3" fill="#EF4444" />
+                <path d="M31 37L24 44L31 51M49 37L56 44L49 51" stroke="#FACC15" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="43" y1="35" x2="37" y2="53" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+              <span class="menu-quad-tag">02. On Screen</span>
+            </a>
+
+            <a href="./photography.html" class="menu-quad" data-quad="2" aria-label="Open Off Screen Photography">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <path d="M14 26V16H24M56 16H66V26M66 54V64H56M24 64H14V54" stroke="rgba(244,246,250,0.42)"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="40" cy="40" r="21" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="40" cy="40" r="10.5" stroke="#FACC15" stroke-width="2.2" />
+                <path d="M40 19L46 31M58 29.5L48 36M58 50.5L46 47M40 61L34 49M22 50.5L32 44M22 29.5L34 33"
+                  stroke="rgba(250,204,21,0.65)" stroke-width="1.6" stroke-linecap="round" />
+                <rect x="36.5" y="39" width="7" height="2" rx="1" fill="#EF4444" />
+              </svg>
+              <span class="menu-quad-tag">03. Off Screen</span>
+            </a>
+
+            <a href="#honors-hall" class="menu-quad" data-quad="3" aria-label="Jump to Honors and Competitions">
+              <svg class="menu-quad-icon" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <polygon points="40,14 64,27 40,40 16,27" stroke="#FACC15" stroke-width="2.3"
+                  stroke-linejoin="round" fill="rgba(250,204,21,0.08)" />
+                <polyline points="16,39 40,52 64,39" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <polyline points="16,51 40,64 64,51" stroke="rgba(244,246,250,0.52)" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="33" y1="27" x2="47" y2="27" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span class="menu-quad-tag">04. Honors</span>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="On Screen navigation">
+          <ul class="menu-nav-list">
+            <li class="menu-nav-item">
+              <a href="./index.html" class="menu-nav-link" data-quad-target="0">
+                <span>HOME</span>
+                <span class="menu-nav-idx">01</span>
+              </a>
+            </li>
+            <li class="menu-nav-item">
+              <a href="#on-editorial-spine" class="menu-nav-link is-current" data-quad-target="1" aria-current="page">
+                <span>ON SCREEN</span>
+                <span class="menu-nav-idx">02</span>
+              </a>
+            </li>
+            <li class="menu-nav-item">
+              <a href="./photography.html" class="menu-nav-link" data-quad-target="2">
+                <span>OFF SCREEN</span>
+                <span class="menu-nav-idx">03</span>
+              </a>
+            </li>
+            <li class="menu-nav-item">
+              <a href="#honors-hall" class="menu-nav-link" data-quad-target="3">
+                <span>HONORS</span>
+                <span class="menu-nav-idx">04</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="menu-bottom-links">
+        <div class="menu-socials">
+          <a href="https://github.com/Mattazz44" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution" target="_blank"
+            rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="mailto:hasbinasutionahmadfauzi@gmail.com">Email ↗</a>
+          <a href="https://wa.me/6285372817753" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+        <span style="color:var(--accent-gold);">AHMAD FAUZI HASBI NASUTION</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         UNINTERRUPTED ARCHIVAL LIGHT SPINE: HERO -> MARQUEE -> MANIFESTO
+         Identical 1:1 Choreography to Off Screen w/ 8-Work Morphing Flipbook!
+         ==================================================================== -->
+    <div id="on-editorial-spine" class="os-editorial-spine light-canvas" data-nav-tone="light">
+
+      <!-- Persistent 8-Work Morphing Flipbook (Overlaps "SCREEN", Glides Under Marquee, Centers on Manifesto!) -->
+      <div id="on-flipbook-stage" class="os-flipbook-stage">
+        <button id="on-flipbook-btn" type="button" class="os-flipbook-btn"
+          aria-label="Inspect current featured project in Showcase Lightbox">
+          <img class="os-flipbook-frame is-active" src="./foto/projects/skynusa.png" width="1280" height="800"
+            alt="SkyNusa ASEAN Airspace Telemetry PWA" />
+          <img class="os-flipbook-frame" src="./foto/projects/tactica.png" width="1280" height="800"
+            alt="Tactica v2.0 AI Tactical Squad Manager" loading="lazy" />
+          <img class="os-flipbook-frame" src="./foto/projects/traceai.png" width="1280" height="800"
+            alt="TraceAI Authenticity Detector" loading="lazy" />
+          <img class="os-flipbook-frame" src="./foto/projects/sabah-bogor.png" width="1280" height="800"
+            alt="SabahBogor WebGIS PWA" loading="lazy" />
+          <img class="os-flipbook-frame" src="./foto/projects/soundsense.png" width="1280" height="800"
+            alt="SoundSense Editorial Vinyl Curator" loading="lazy" />
+          <img class="os-flipbook-frame" src="./foto/projects/reservaseat.png" width="1280" height="800"
+            alt="ReservaSeat Figma Floorplan UI" loading="lazy" />
+          <img class="os-flipbook-frame" src="./foto/projects/sudepi.png" width="1280" height="800"
+            alt="SUDEPI IFEST 2026 Finalist UI/UX" loading="lazy" />
+          <img class="os-flipbook-frame" src="./foto/projects/porsche.png" width="1280" height="800"
+            alt="Porsche Experience Motorsport Showcase" loading="lazy" />
+
+          <div id="on-flipbook-hud" class="os-flipbook-hud" aria-hidden="true">
+            <span id="on-flipbook-label">SkyNusa</span>
+            <span id="on-flipbook-count">01 / 08</span>
+          </div>
+        </button>
+
+        <!-- Handwritten Gold Signature Drawing Across Compact Frame at Spine Bottom -->
+        <svg id="on-flipbook-sig" class="os-flipbook-sig" viewBox="36 0 236 222" aria-hidden="true">
+          <path id="on-flipbook-sig-path"
+            d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196 C 239,195 250,190 258,187" />
+        </svg>
+      </div>
+
+      <!-- SECTION 1: HERO MASTHEAD & ENGINEERING BIO -->
+      <section id="on-hero" class="os-hero" aria-labelledby="on-masthead-sr">
+        <h1 id="on-masthead-sr" class="sr-only">On Screen: Ahmad Fauzi Hasbi Nasution GitHub Engineering, Figma UI/UX, and Competitions</h1>
+
+        <div class="os-masthead-wrap" aria-hidden="true">
+          <p class="os-masthead">
+            <span class="os-mast-serif">ON</span><span class="os-mast-sans">SCREEN</span>
+          </p>
+        </div>
+
+        <div class="container">
+          <div class="os-hero-grid">
+            <div class="os-bio-col">
+              <div class="os-meta-strip">
+                <span class="os-meta-serif">Ahmad Fauzi</span>
+                <span class="os-meta-serif">IPB Univ · GPA 3.36</span>
+                <span class="os-hobby-cycler" aria-hidden="true">
+                  <!-- Icon 1: Code Brackets -->
+                  <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+                    <path d="M13 11L6 18L13 25M23 11L30 18L23 25" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                    <line x1="20.5" y1="8.5" x2="15.5" y2="27.5" stroke="#EF4444" stroke-width="1.9" stroke-linecap="round" />
+                  </svg>
+                  <!-- Icon 2: Figma Pen -->
+                  <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M18 5L28 19L22 25H14L8 19L18 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <line x1="18" y1="5" x2="18" y2="16" stroke="currentColor" stroke-width="1.6" />
+                    <circle cx="18" cy="17.5" r="2.2" fill="#EF4444" />
+                    <rect x="13" y="27" width="10" height="3.2" rx="1.5" fill="#FACC15" />
+                  </svg>
+                  <!-- Icon 3: Trophy -->
+                  <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M11 7H25V15C25 19.5 21.8 23 18 23C14.2 23 11 19.5 11 15V7Z" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M11 10H7V13.5C7 16 8.8 17.5 11 17.5M25 10H29V13.5C29 16 27.2 17.5 25 17.5" stroke="currentColor" stroke-width="1.6" />
+                    <line x1="18" y1="23" x2="18" y2="29" stroke="currentColor" stroke-width="1.8" />
+                    <line x1="12" y1="29" x2="24" y2="29" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round" />
+                  </svg>
+                  <!-- Icon 4: Cyclops Visor -->
+                  <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                    <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="os-bio-block">
+                <span class="os-micro-eyebrow">CODE · DESIGN · COMPETITIONS</span>
+                <h2 class="os-bio-statement">
+                  Software Engineering Technology student turning Figma layouts into working React, TypeScript,
+                  and <span class="os-bio-serif-muted">AI &amp; WebGIS web apps</span>.
+                </h2>
+              </div>
+
+              <nav class="on-chapter-jumps" aria-label="Jump to On Screen chapters">
+                <a href="#github-projects" class="on-jump-chip"><span class="num">01</span> GitHub Code (8)</a>
+                <a href="#figma-designs" class="on-jump-chip"><span class="num">02</span> Figma UI/UX (4)</a>
+                <a href="#honors-hall" class="on-jump-chip"><span class="num">03</span> Competitions &amp; Certs (9)</a>
+              </nav>
+
+              <div class="os-bio-sig-row">
+                <svg class="os-bio-sig" viewBox="36 0 236 222" aria-hidden="true">
+                  <path id="on-bio-sig-path"
+                    d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196 C 239,195 250,190 258,187" />
+                </svg>
+
+                <p class="os-bio-aside">
+                  Scroll to flip through 8 project captures, then browse <strong>GitHub Engineering</strong>,
+                  <strong>Figma UI/UX</strong>, and <strong>Competition Honors</strong> below.
+                </p>
+              </div>
+            </div>
+
+            <div class="os-hero-flip-placeholder" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGHER-Z FULL-BLEED STACK MARQUEE (GLIDES DIRECTLY OVER THE FLIPBOOK!) -->
+      <div class="os-marquee-band" aria-hidden="true">
+        <div class="os-marquee-track">
+          <div class="os-marquee-group">
+            <span class="os-marquee-mark">SKYNUSA PWA</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">Figma Systems</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">TACTICA V2.0</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark">TRACEAI</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">IFEST 2026 Finalist</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">SABAHBOGOR WEBGIS</span>
+          </div>
+          <div class="os-marquee-group">
+            <span class="os-marquee-mark">SKYNUSA PWA</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">Figma Systems</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">TACTICA V2.0</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark">TRACEAI</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--serif">IFEST 2026 Finalist</span>
+            <span class="os-marquee-slash">/</span>
+            <span class="os-marquee-mark os-marquee-mark--mono">SABAHBOGOR WEBGIS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: GIANT CENTERED IMPACT MANIFESTO -->
+      <section id="on-manifesto" class="os-manifesto" aria-label="On Screen Engineering Manifesto">
+        <div class="container os-manifesto-inner">
+          <div class="os-crest-lockup" aria-hidden="true">
+            <svg class="os-laurel" viewBox="0 0 28 38" fill="none">
+              <path d="M22,34 C8,28 5,13 18,4 M12,26 L21,24 M9,18 L18,17 M12,11 L19,11" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span class="os-hobby-cycler">
+              <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+                <path d="M13 11L6 18L13 25M23 11L30 18L23 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="20.5" y1="8.5" x2="15.5" y2="27.5" stroke="#EF4444" stroke-width="1.9" />
+              </svg>
+              <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                <path d="M18 5L28 19L22 25H14L8 19L18 5Z" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="17.5" r="2.2" fill="#EF4444" />
+              </svg>
+              <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                <path d="M11 7H25V15C25 19.5 21.8 23 18 23C14.2 23 11 19.5 11 15V7Z" stroke="currentColor" stroke-width="1.8" />
+                <line x1="12" y1="29" x2="24" y2="29" stroke="#FACC15" stroke-width="2.4" />
+              </svg>
+              <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+                <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" />
+                <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+              </svg>
+            </span>
+            <svg class="os-laurel" viewBox="0 0 28 38" fill="none">
+              <path d="M6,34 C20,28 23,13 10,4 M16,26 L7,24 M19,18 L10,17 M16,11 L9,11" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <span class="os-micro-eyebrow">IPB UNIVERSITY · D4 SOFTWARE ENGINEERING TECHNOLOGY</span>
+
+          <h2 class="os-impact-heading">
+            <span class="os-impact-line">BUILDING</span>
+            <span class="os-impact-line">CLEAN <span class="os-impact-serif">INTERFACES</span>,</span>
+            <span class="os-impact-line"><span class="os-impact-serif">SHIPPING</span> CODE.</span>
+            <span class="os-impact-line">DESIGNING <span class="os-impact-serif">SYSTEMS</span></span>
+            <span class="os-impact-line">THAT WORK FOR</span>
+            <span class="os-impact-line">REAL PEOPLE.</span>
+          </h2>
+
+          <div id="on-spine-landing" class="os-spine-landing">
+            <span class="os-spine-caption">01 GITHUB CODE · 02 FIGMA UI/UX · 03 COMPETITIONS ↓</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         PART 01: GITHUB ENGINEERING REPOSITORIES (#0A1428 DARK SHOWCASE)
+         ==================================================================== -->
+    <section id="github-projects" class="on-github-section dark-canvas" data-nav-tone="dark"
+      aria-labelledby="gh-heading">
+      <div class="container">
+        <div class="hall-header">
+          <div>
+            <span class="eyebrow-mono" style="color:var(--accent-gold);">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>PART 01 · GITHUB ENGINEERING (@MATTAZZ44, 08 BUILDS)</span>
+            </span>
+            <h2 id="gh-heading" class="hall-giant-title">
+              GITHUB <span class="serif-ital kw-gold">Engineering.</span>
+            </h2>
+          </div>
+          <p class="hall-lead">
+            Full-stack web apps, AI vision tools, interactive GIS maps, and front-end repositories built
+            with React, TypeScript, Vite, FastAPI, and Tailwind. Every preview comes straight from the live app.
+          </p>
+        </div>
+
+        <div class="hall-toolbar">
+          <div class="hall-filters" role="tablist" aria-label="Filter GitHub engineering builds">
+            <button type="button" role="tab" aria-selected="true" data-gh-filter="all"
+              class="hall-filter-btn gh-filter-btn is-active">All Code (8)</button>
+            <button type="button" role="tab" aria-selected="false" data-gh-filter="live"
+              class="hall-filter-btn gh-filter-btn">Live Deployed (3)</button>
+            <button type="button" role="tab" aria-selected="false" data-gh-filter="ai"
+              class="hall-filter-btn gh-filter-btn">AI &amp; Vision (4)</button>
+            <button type="button" role="tab" aria-selected="false" data-gh-filter="web"
+              class="hall-filter-btn gh-filter-btn">Web &amp; GIS (4)</button>
+          </div>
+
+          <div class="hall-search-wrap">
+            <label for="gh-search" class="sr-only">Search GitHub engineering projects</label>
+            <svg class="hall-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input id="gh-search" type="search" class="hall-search-input" autocomplete="off" spellcheck="false"
+              placeholder="Search SkyNusa, Tactica, TraceAI, Sabah, Porsche..." />
+          </div>
+        </div>
+
+        <div id="gh-empty" class="hall-empty-box" hidden>
+          <p style="margin:0; font-size:1.1rem; font-weight:800;">No GitHub builds match your query.</p>
+          <button id="gh-reset-btn" type="button" class="btn-gold">Reset Filter</button>
+        </div>
+
+        <div id="gh-grid" class="hall-grid">
+          <!-- 1. SkyNusa (Featured Span 2, Live Vercel) -->
+          <article class="build-card build-card--featured" data-gh-tags="live web"
+            data-keywords="skynusa airspace telemetry pwa typescript react 19 maplibre gl tailwind v4 fastify 5 adsb opensky docker vercel">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="skynusa"
+              aria-label="Inspect SkyNusa live screenshot">
+              <img src="./foto/projects/skynusa.png" width="1280" height="800"
+                alt="SkyNusa ASEAN Airspace Telemetry Live Screenshot" />
+              <span class="build-slot-badge">Live Vercel · Full-Stack PWA</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · Airspace Telemetry</span><span>Dec 2026</span></div>
+                <h3 class="build-title">SkyNusa: Airspace Telemetry PWA</h3>
+                <p class="build-desc">
+                  Real-time Indonesian and Southeast Asian flight tracker pulling multi-source ADS-B feeds with smooth 60 FPS
+                  motion, RainViewer weather radar, 33 airport boards, and an offline spotting logbook.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>TypeScript 5.7</li><li>React 19</li><li>MapLibre GL</li><li>Tailwind v4</li><li>Fastify 5</li>
+              </ul>
+              <div class="build-actions build-actions--live">
+                <a href="https://skynusa-tau.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Live Demo</span><span class="arrow-ico">↗</span></a>
+                <a href="https://github.com/Mattazz44/SkyNusa" target="_blank" rel="noopener noreferrer"
+                  class="btn-github"><span>GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="SkyNusa | Live: https://skynusa-tau.vercel.app/ | GitHub: https://github.com/Mattazz44/SkyNusa"
+                  data-copy-label="SkyNusa Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Tactica v2.0 -->
+          <article class="build-card" data-gh-tags="ai"
+            data-keywords="tactica v2 efootball squad manager match analyzer react 18 vite 6 tailwind fastapi gemini vision ocr sqlite pwa">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="tactica"
+              aria-label="Inspect Tactica v2.0 live app screenshot">
+              <img src="./foto/projects/tactica.png" width="1280" height="800"
+                alt="Tactica v2.0 4-3-3 Tactical Pitch Live Screenshot" loading="lazy" />
+              <span class="build-slot-badge">Real App · Gemini Vision PWA</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · AI Tactical PWA</span><span>Dec 2026</span></div>
+                <h3 class="build-title">Tactica v2.0</h3>
+                <p class="build-desc">
+                  Local-network eFootball squad manager and match analyzer using Pillow and Gemini Vision OCR,
+                  an interactive tap-to-swap 2D 4-3-3 pitch, live Line Synergy bars, and substitute match plans.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>React 18</li><li>Vite 6</li><li>Tailwind CSS</li><li>FastAPI</li><li>Gemini Vision</li>
+              </ul>
+              <div class="build-actions">
+                <a href="https://github.com/Mattazz44/tactica" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Open GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="Tactica v2.0 | GitHub: https://github.com/Mattazz44/tactica"
+                  data-copy-label="Tactica Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. TraceAI Authenticity Detector -->
+          <article class="build-card" data-gh-tags="live ai"
+            data-keywords="traceai authenticity detector ai fraud product image forensics swin transformer grad-cam exif fastapi react 18 tailwind v4">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="traceai"
+              aria-label="Inspect TraceAI live Vercel screenshot">
+              <img src="./foto/projects/traceai.png" width="1280" height="800"
+                alt="TraceAI Authenticity Detector Live Vercel Screenshot" loading="lazy" />
+              <span class="build-slot-badge">Live Vercel · Swin + Grad-CAM</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · Image Forensics</span><span>Sep to Dec 2026</span></div>
+                <h3 class="build-title">TraceAI Authenticity Detector</h3>
+                <p class="build-desc">
+                  Online product photo verification tool using Swin Transformer classification, Grad-CAM anomaly
+                  overlays, EXIF checks, and FastAPI inference to spot AI-generated images.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>React 18</li><li>Tailwind v4</li><li>FastAPI</li><li>Swin Transformer</li><li>Grad-CAM</li>
+              </ul>
+              <div class="build-actions build-actions--live">
+                <a href="https://trace-ai-detect-onlineproductaiorre.vercel.app/" target="_blank"
+                  rel="noopener noreferrer" class="btn-gold"><span>Live Demo</span><span class="arrow-ico">↗</span></a>
+                <a href="https://github.com/Mattazz44/TraceAI-DetectOnlineproductaiorreal" target="_blank"
+                  rel="noopener noreferrer" class="btn-github"><span>GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="TraceAI | Live: https://trace-ai-detect-onlineproductaiorre.vercel.app/ | GitHub: https://github.com/Mattazz44/TraceAI-DetectOnlineproductaiorreal"
+                  data-copy-label="TraceAI Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. SabahBogor WebGIS PWA (Featured Span 2, Live) -->
+          <article class="build-card build-card--featured" data-gh-tags="live web"
+            data-keywords="sabahbogor sabah bogor webgis pwa react 19 maplibre react-leaflet osrm routing geolocation postgis laravel capacitor">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="sabah-bogor"
+              aria-label="Inspect SabahBogor WebGIS live app screenshot">
+              <img src="./foto/projects/sabah-bogor.png" width="1280" height="800"
+                alt="SabahBogor Interactive Tourist WebGIS Live Screenshot" loading="lazy" />
+              <span class="build-slot-badge">Live WebGIS · OSRM Routing PWA</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · WebGIS Team of 5</span><span>Sep to Dec 2026</span></div>
+                <h3 class="build-title">SabahBogor: Interactive WebGIS PWA</h3>
+                <p class="build-desc">
+                  Bogor tourism and culinary map app featuring interactive WebGIS layers, OSRM
+                  multi-stop routing, browser geolocation, offline saved places, and PostGIS geofencing.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>React 19</li><li>MapLibre / Leaflet</li><li>OSRM API</li><li>Tailwind CSS</li><li>PWA</li>
+              </ul>
+              <div class="build-actions build-actions--live">
+                <a href="https://sabah.freepage.cc/" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Live Demo</span><span class="arrow-ico">↗</span></a>
+                <a href="https://github.com/Mattazz44/sig-sabah-bogor" target="_blank" rel="noopener noreferrer"
+                  class="btn-github"><span>GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="SabahBogor WebGIS | Live: https://sabah.freepage.cc/ | GitHub: https://github.com/Mattazz44/sig-sabah-bogor"
+                  data-copy-label="SabahBogor Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. SoundSense -->
+          <article class="build-card" data-gh-tags="ai"
+            data-keywords="soundsense spotify playlist ai curator vinyl showcase react 19 vite 6 tailwind v4 gemini vibe breaker">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="soundsense"
+              aria-label="Inspect SoundSense live app screenshot">
+              <img src="./foto/projects/soundsense.png" width="1280" height="800"
+                alt="SoundSense Editorial Vinyl Spotify AI Curator Live Screenshot" loading="lazy" />
+              <span class="build-slot-badge">Real App · Vinyl Record UI</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · AI Music Curator</span><span>Nov 2026</span></div>
+                <h3 class="build-title">SoundSense</h3>
+                <p class="build-desc">
+                  Spotify playlist analyzer and outlier track finder styled like a physical record shelf,
+                  built with React 19 and the Gemini API.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>React 19</li><li>Vite 6</li><li>Tailwind v4</li><li>Gemini API</li><li>Audio Audit</li>
+              </ul>
+              <div class="build-actions">
+                <a href="https://github.com/Mattazz44/soundsense" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Open GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="SoundSense | GitHub: https://github.com/Mattazz44/soundsense"
+                  data-copy-label="SoundSense Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. SiDigiKK OCR Portal -->
+          <article class="build-card" data-gh-tags="ai"
+            data-keywords="sidigikk sidgkigr ocr portal family card kk scanner opencv gemini vision typescript react 19 fastapi">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="sidgkigr"
+              aria-label="Inspect SiDigiKK OCR Portal live app screenshot">
+              <img src="./foto/projects/sidgkigr.png" width="1280" height="800"
+                alt="SiDigiKK Family Card OCR Portal Live Screenshot" loading="lazy" />
+              <span class="build-slot-badge">Real App · Gemini OCR Portal</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · OCR Pipeline</span><span>Nov 2026</span></div>
+                <h3 class="build-title">SiDigiKK (SiDgKIGR) OCR Portal</h3>
+                <p class="build-desc">
+                  User and Admin web portal for digitizing Indonesian Family Cards (KK) using OpenCV
+                  image cleanup, Gemini Vision OCR extraction, and side-by-side form verification.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>TypeScript</li><li>React 19</li><li>Tailwind v4</li><li>FastAPI</li><li>OpenCV + OCR</li>
+              </ul>
+              <div class="build-actions">
+                <a href="https://github.com/Mattazz44/SiDigiKK-Scankk" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Open GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="SiDigiKK OCR Portal | GitHub: https://github.com/Mattazz44/SiDigiKK-Scankk"
+                  data-copy-label="SiDigiKK Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. PTB IPB Study Program Portal -->
+          <article class="build-card" data-gh-tags="web"
+            data-keywords="ptb ipb plant breeding seed technology pemuliaan tanaman benih website html tailwind css team pjbl">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="ptb-ipb"
+              aria-label="Inspect PTB IPB live website screenshot">
+              <img src="./foto/projects/ptb-ipb.png" width="1280" height="800"
+                alt="PTB IPB Plant Breeding and Seed Technology Live Website Screenshot" loading="lazy" />
+              <span class="build-slot-badge">Real Web · IPB Academic Portal</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · Course Team of 4</span><span>2025</span></div>
+                <h3 class="build-title">PTB IPB Study Program Portal</h3>
+                <p class="build-desc">
+                  Multi-page academic website for IPB University’s Plant Breeding and Seed Technology program, covering
+                  the home page, articles, admission flow, history, and a custom Tailwind theme.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>HTML5</li><li>Tailwind CSS</li><li>Custom Theme</li><li>Multi-Page</li>
+              </ul>
+              <div class="build-actions">
+                <a href="https://github.com/Mattazz44/projek-pjbl-web-ptb" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Open GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="PTB IPB Portal | GitHub: https://github.com/Mattazz44/projek-pjbl-web-ptb"
+                  data-copy-label="PTB IPB Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Porsche Experience Showcase -->
+          <article class="build-card" data-gh-tags="web"
+            data-keywords="porsche experience fan website 13 page motorsport html css javascript bootstrap 5 taycan gt3 rs le mans">
+            <button type="button" class="build-preview-slot on-preview-zoom-btn" data-work-id="porsche"
+              aria-label="Inspect Porsche Experience live website screenshot">
+              <img src="./foto/projects/porsche.png" width="1280" height="800"
+                alt="Porsche Experience Born For Speed Live Website Screenshot" loading="lazy" />
+              <span class="build-slot-badge build-slot-badge--ruby">Real Web · 13-Page Motorsport</span>
+              <span class="on-preview-zoom-hint">Inspect ↗</span>
+            </button>
+            <div class="build-body">
+              <div>
+                <div class="build-meta-row"><span>GitHub · Motorsport Web</span><span>2026</span></div>
+                <h3 class="build-title">Porsche Experience Showcase</h3>
+                <p class="build-desc">
+                  13-page responsive motorsport website covering Zuffenhausen and Weissach models (911 GT3 RS,
+                  Taycan, and Le Mans endurance cars) built with HTML, CSS, JavaScript, and Bootstrap 5.
+                </p>
+              </div>
+              <ul class="build-stack-list">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap 5</li><li>13 Pages</li>
+              </ul>
+              <div class="build-actions">
+                <a href="https://github.com/Mattazz44/porsche-fan-website" target="_blank" rel="noopener noreferrer"
+                  class="btn-gold"><span>Open GitHub</span><span class="arrow-ico">↗</span></a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="Porsche Experience | GitHub: https://github.com/Mattazz44/porsche-fan-website"
+                  data-copy-label="Porsche Specs"><span class="optic-btn-label">Copy Specs</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PART 02: FIGMA UI/UX DESIGN SYSTEMS (#F4F6FA LIGHT EDITORIAL SPREADS)
+         ==================================================================== -->
+    <section id="figma-designs" class="on-figma-section light-canvas" data-nav-tone="light"
+      aria-labelledby="figma-heading">
+      <div class="container">
+        <div class="on-figma-header">
+          <div>
+            <span class="eyebrow-mono">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>PART 02 · FIGMA PRODUCT DESIGN (04 CASE STUDIES)</span>
+            </span>
+            <h2 id="figma-heading" class="section-display-title">
+              FIGMA <span class="serif-ital">Design Systems.</span>
+            </h2>
+          </div>
+          <p class="on-figma-lead">
+            UI/UX projects built in Figma, from accessible hackathon entries and restaurant floorplan booking
+            flows to reusable component libraries ready for developer handoff.
+          </p>
+        </div>
+
+        <div class="on-figma-list">
+          <!-- Design 01: ReservaSeat -->
+          <article class="on-figma-spread">
+            <button type="button" class="on-figma-visual" data-work-id="reservaseat"
+              aria-label="Inspect ReservaSeat Figma canvas">
+              <img src="./foto/projects/reservaseat.png" width="1280" height="800"
+                alt="ReservaSeat Figma Mobile Booking Screens" loading="lazy" />
+              <span class="build-slot-badge build-slot-badge--ruby">Figma Hi-Fi · Spatial UX</span>
+              <span class="on-preview-zoom-hint">Inspect Canvas ↗</span>
+            </button>
+
+            <div class="on-figma-story">
+              <div class="on-figma-meta">
+                <span class="on-figma-idx">FIGMA 01 · MOBILE BOOKING</span>
+                <span>JAN TO MAY 2026</span>
+              </div>
+              <h3 class="on-figma-title">ReservaSeat: Floorplan &amp; Seat Booking</h3>
+              <p class="on-figma-desc">
+                Restaurant reservation app built around an interactive visual floorplan, live table status
+                indicators, and quick digital wallet checkout, paired with a native Kotlin Android implementation.
+              </p>
+              <ul class="on-figma-tags">
+                <li>Figma Hi-Fi</li><li>Spatial Floorplan UI</li><li>Booking Flow</li><li>Kotlin Handoff</li>
+              </ul>
+              <div class="on-figma-actions">
+                <a href="https://www.figma.com/design/yNBGIxmXUv9iTiCWCu3PfG/Reservaseat-app?node-id=0-1&amp;t=dGZoQObKSYcVqC4c-1"
+                  target="_blank" rel="noopener noreferrer" class="btn-gold">
+                  <span>Open Figma</span><span class="arrow-ico" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="ReservaSeat UI/UX | Figma: https://www.figma.com/design/yNBGIxmXUv9iTiCWCu3PfG/Reservaseat-app?node-id=0-1&t=dGZoQObKSYcVqC4c-1"
+                  data-copy-label="ReservaSeat Figma"><span class="optic-btn-label">Copy Figma Link</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Design 02: SUDEPI -->
+          <article class="on-figma-spread on-figma-spread--reverse">
+            <button type="button" class="on-figma-visual" data-work-id="sudepi"
+              aria-label="Inspect SUDEPI Figma screens">
+              <img src="./foto/projects/sudepi.png" width="1280" height="800"
+                alt="SUDEPI Suara Deteksi Rupiah Figma Screens" loading="lazy" />
+              <span class="build-slot-badge build-slot-badge--ruby">IFEST 2026 Finalist</span>
+              <span class="on-preview-zoom-hint">Inspect Canvas ↗</span>
+            </button>
+
+            <div class="on-figma-story">
+              <div class="on-figma-meta">
+                <span class="on-figma-idx">FIGMA 02 · ACCESSIBLE HACKATHON</span>
+                <span>SEP 2026</span>
+              </div>
+              <h3 class="on-figma-title">SUDEPI: Suara Deteksi Rupiah</h3>
+              <p class="on-figma-desc">
+                Named <strong>Finalist among 50+ teams</strong> at Hackathon IFEST 2026 (UNPAD x GDG Bandung).
+                Voice-guided Rupiah banknote detection PWA designed for visually impaired users with WCAG
+                high-contrast text and large tap areas.
+              </p>
+              <ul class="on-figma-tags">
+                <li>Figma</li><li>WCAG Accessibility</li><li>Voice UI Flow</li><li>Screen-Reader Friendly</li>
+              </ul>
+              <div class="on-figma-actions">
+                <a href="https://www.figma.com/design/ohtGIjSj6BGycRNwTY8jiT/ui-ux-sudepi?node-id=143-2" target="_blank"
+                  rel="noopener noreferrer" class="btn-gold">
+                  <span>Open Figma</span><span class="arrow-ico" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="SUDEPI (IFEST 2026 Finalist) | Figma: https://www.figma.com/design/ohtGIjSj6BGycRNwTY8jiT/ui-ux-sudepi?node-id=143-2"
+                  data-copy-label="SUDEPI Figma"><span class="optic-btn-label">Copy Figma Link</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Design 03: Cocokin! -->
+          <article class="on-figma-spread">
+            <button type="button" class="on-figma-visual" data-work-id="cocokin"
+              aria-label="Inspect Cocokin Figma design system">
+              <img src="./foto/projects/cocokin.png" width="1280" height="800"
+                alt="Cocokin JOINTS Hackathon Figma UI Design System" loading="lazy" />
+              <span class="build-slot-badge build-slot-badge--ruby">JOINTS Hackathon · UI System</span>
+              <span class="on-preview-zoom-hint">Inspect Canvas ↗</span>
+            </button>
+
+            <div class="on-figma-story">
+              <div class="on-figma-meta">
+                <span class="on-figma-idx">FIGMA 03 · EDTECH DESIGN SYSTEM</span>
+                <span>OCT 2026</span>
+              </div>
+              <h3 class="on-figma-title">Cocokin! Major Recommendation UI</h3>
+              <p class="on-figma-desc">
+                University major recommender designed to keep assessment questionnaires short and easy to scan for
+                high-school applicants, with clear result breakdown cards and consistent Figma components.
+              </p>
+              <ul class="on-figma-tags">
+                <li>Figma Components</li><li>Assessment UX</li><li>Information Hierarchy</li><li>Dev Handoff</li>
+              </ul>
+              <div class="on-figma-actions">
+                <a href="https://www.figma.com/design/7cjqnxwFVnIH22ba3Kof7Z/FIGMA-JOINTS?node-id=18-885" target="_blank"
+                  rel="noopener noreferrer" class="btn-gold">
+                  <span>Open Figma</span><span class="arrow-ico" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="Cocokin! UI Design | Figma: https://www.figma.com/design/7cjqnxwFVnIH22ba3Kof7Z/FIGMA-JOINTS?node-id=18-885"
+                  data-copy-label="Cocokin Figma"><span class="optic-btn-label">Copy Figma Link</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Design 04: GO-Energy / Portal 7 -->
+          <article class="on-figma-spread on-figma-spread--reverse">
+            <button type="button" class="on-figma-visual" data-work-id="portal7"
+              aria-label="Inspect GO-Energy Portal 7 Figma design">
+              <img src="./foto/projects/portal7.png" width="1280" height="800"
+                alt="GO-Energy Portal 7 International Competition Figma Screens" loading="lazy" />
+              <span class="build-slot-badge build-slot-badge--ruby">Portal 7 Int’l Semifinalist</span>
+              <span class="on-preview-zoom-hint">Inspect Canvas ↗</span>
+            </button>
+
+            <div class="on-figma-story">
+              <div class="on-figma-meta">
+                <span class="on-figma-idx">FIGMA 04 · INTERNATIONAL COMPETITION</span>
+                <span>AUG TO OCT 2025</span>
+              </div>
+              <h3 class="on-figma-title">GO-Energy: Portal 7 UI/UX System</h3>
+              <p class="on-figma-desc">
+                Placed as <strong>Semifinalist</strong> at the Portal 7 International UI/UX Competition (BEM SV IPB).
+                Includes brand identity, design components, onboarding screens, energy usage charts, and
+                clean-energy donation flows.
+              </p>
+              <ul class="on-figma-tags">
+                <li>Brand Identity</li><li>Design System</li><li>Analytics Dashboard</li><li>Interactive Prototype</li>
+              </ul>
+              <div class="on-figma-actions">
+                <a href="https://www.figma.com/design/nUpjv4YCYdEBaHzYqzRJX0/Portal7-UI-UX?node-id=0-1" target="_blank"
+                  rel="noopener noreferrer" class="btn-gold">
+                  <span>Open Figma</span><span class="arrow-ico" aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="optic-copy-btn"
+                  data-copy="GO-Energy (Portal 7 Semifinalist) | Figma: https://www.figma.com/design/nUpjv4YCYdEBaHzYqzRJX0/Portal7-UI-UX?node-id=0-1"
+                  data-copy-label="Portal 7 Figma"><span class="optic-btn-label">Copy Figma Link</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PART 03: COMPETITIONS, HACKATHONS & VERIFIED CREDENTIALS (#090D16)
+         ==================================================================== -->
+    <section id="honors-hall" class="on-honors-section dark-canvas" data-nav-tone="dark"
+      aria-labelledby="honors-heading">
+      <div class="container">
+        <div class="hall-header">
+          <div>
+            <span class="eyebrow-mono" style="color:var(--accent-gold);">
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span>PART 03 · LINKEDIN TRACK RECORD</span>
+            </span>
+            <h2 id="honors-heading" class="hall-giant-title">
+              HONORS &amp; <span class="serif-ital kw-gold">Competitions.</span>
+            </h2>
+          </div>
+          <p class="hall-lead">
+            National and international hackathons, research competitions, entrepreneurship awards, and AI
+            certifications earned during Software Engineering Technology at IPB University.
+          </p>
+        </div>
+
+        <div class="on-honors-subhead">
+          <h3>01. COMPETITIONS &amp; HACKATHON AWARDS</h3>
+          <div class="on-honors-filter-row" role="tablist" aria-label="Filter competition honors">
+            <button type="button" role="tab" aria-selected="true" class="on-honor-filter-btn is-active"
+              data-honor-filter="all">All (5)</button>
+            <button type="button" role="tab" aria-selected="false" class="on-honor-filter-btn"
+              data-honor-filter="hackathon">Hackathon &amp; UI/UX (3)</button>
+            <button type="button" role="tab" aria-selected="false" class="on-honor-filter-btn"
+              data-honor-filter="research">Research &amp; Startup (2)</button>
+          </div>
+        </div>
+
+        <div class="on-awards-ledger">
+          <article class="on-award-row" data-honor-cat="hackathon">
+            <span class="on-award-idx">01</span>
+            <div class="on-award-rank-col">
+              <span class="on-rank-badge on-rank-badge--gold">Finalist</span>
+              <span class="on-award-date">Sep 2026</span>
+            </div>
+            <div class="on-award-body">
+              <h4 class="on-award-title">Hackathon IFEST 2026: Top Finalist (50+ Teams)</h4>
+              <p class="on-award-issuer">Himatif FMIPA Universitas Padjadjaran · Google Developer Group Bandung · IDCloudHost</p>
+              <p class="on-award-desc">
+                Named Finalist in the Informatics Festival (IFEST) 2026 Hackathon with <strong>SUDEPI (Suara Deteksi
+                Rupiah)</strong>, a voice-guided banknote detection PWA built for visually impaired users.
+              </p>
+            </div>
+            <a href="https://www.figma.com/design/ohtGIjSj6BGycRNwTY8jiT/ui-ux-sudepi?node-id=143-2" target="_blank"
+              rel="noopener noreferrer" class="on-award-link">View Entry ↗</a>
+          </article>
+
+          <article class="on-award-row" data-honor-cat="research">
+            <span class="on-award-idx">02</span>
+            <div class="on-award-rank-col">
+              <span class="on-rank-badge on-rank-badge--ruby">Semifinalist</span>
+              <span class="on-award-date">Dec 2025</span>
+            </div>
+            <div class="on-award-body">
+              <h4 class="on-award-title">Scientific Poster Competition: Energy Week 2025</h4>
+              <p class="on-award-issuer">OREM BRIN (National Research &amp; Innovation Agency) · PT Enerviro Rinata Adi</p>
+              <p class="on-award-desc">
+                Named Semifinalist for the renewable energy research poster: <em>“Potensi Ubi Jalar (Ipomoea batatas
+                L.) sebagai Bahan Baku Bioetanol di Indonesia untuk Energi Terbarukan Menuju Net Zero Emission.”</em>
+              </p>
+            </div>
+            <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution/details/honors/" target="_blank"
+              rel="noopener noreferrer" class="on-award-link">LinkedIn ↗</a>
+          </article>
+
+          <article class="on-award-row" data-honor-cat="hackathon">
+            <span class="on-award-idx">03</span>
+            <div class="on-award-rank-col">
+              <span class="on-rank-badge on-rank-badge--ruby">Semifinalist</span>
+              <span class="on-award-date">Oct 2025</span>
+            </div>
+            <div class="on-award-body">
+              <h4 class="on-award-title">UI/UX Design: Portal 7 International Competition</h4>
+              <p class="on-award-issuer">BEM Sekolah Vokasi IPB University · Team SyntaxVerstappenCabangPortal7</p>
+              <p class="on-award-desc">
+                Placed as Semifinalist in the international UI/UX Design category with
+                <strong>GO-Energy</strong>, a clean-energy tracking and digital donation mobile app.
+              </p>
+            </div>
+            <a href="https://www.figma.com/design/nUpjv4YCYdEBaHzYqzRJX0/Portal7-UI-UX?node-id=0-1" target="_blank"
+              rel="noopener noreferrer" class="on-award-link">View Entry ↗</a>
+          </article>
+
+          <article class="on-award-row" data-honor-cat="hackathon">
+            <span class="on-award-idx">04</span>
+            <div class="on-award-rank-col">
+              <span class="on-rank-badge on-rank-badge--slate">Participant</span>
+              <span class="on-award-date">Jul 2025</span>
+            </div>
+            <div class="on-award-body">
+              <h4 class="on-award-title">Gameseed 2025: National Game Development Competition</h4>
+              <p class="on-award-issuer">Asosiasi Game Indonesia (AGI) &amp; Kemenekraf · Supported by Tencent, Nuon &amp; Google</p>
+              <p class="on-award-desc">
+                Joined Indonesia’s national game development competition and incubation program, working on
+                gameplay mechanics, design flows, and team builds.
+              </p>
+            </div>
+            <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution/details/honors/" target="_blank"
+              rel="noopener noreferrer" class="on-award-link">LinkedIn ↗</a>
+          </article>
+
+          <article class="on-award-row" data-honor-cat="research">
+            <span class="on-award-idx">05</span>
+            <div class="on-award-rank-col">
+              <span class="on-rank-badge on-rank-badge--outline">Top 15 Best Works</span>
+              <span class="on-award-date">Nov 2024</span>
+            </div>
+            <div class="on-award-body">
+              <h4 class="on-award-title">PKM-K (Entrepreneurship) Cluster: Awarding OMB IPB 61</h4>
+              <p class="on-award-issuer">Directorate of Student Affairs, IPB University · Cert. 4443/IT3.D3/KM.07.00/2024</p>
+              <p class="on-award-desc">
+                Selected among the Top 15 Best Works in the Vocational School sector (Kelompok 71) for co-developing
+                <strong>“Naturleaf”</strong>, a waterless betel-leaf and jasmine spray soap made for hikers.
+              </p>
+            </div>
+            <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution/details/honors/" target="_blank"
+              rel="noopener noreferrer" class="on-award-link">LinkedIn ↗</a>
+          </article>
+        </div>
+
+        <div class="on-honors-subhead">
+          <h3>02. LICENSES &amp; CERTIFICATIONS</h3>
+          <span class="on-honors-subhead-meta">OPENAI · GOOGLE · FRANKLINCOVEY</span>
+        </div>
+
+        <div class="on-certs-grid">
+          <article class="on-cert-cell">
+            <span class="on-cert-reticle" aria-hidden="true">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+                <path d="M4 0V8M0 4H8" stroke="#F43F5E" stroke-width="1.5" />
+              </svg>
+            </span>
+            <div>
+              <div class="on-cert-top">
+                <span class="on-cert-issuer">OpenAI Academy</span>
+                <span class="on-cert-period">Dec 2026 to Jun 2027</span>
+              </div>
+              <h4 class="on-cert-title">Build with AI: Codex Pathway</h4>
+              <p class="on-cert-desc">
+                Completed all three Build with AI Codex engineering courses and passed every assessment with 80%+ scores.
+              </p>
+            </div>
+            <div class="on-cert-foot">
+              <span>AI Agents · OpenAI API · Dev Workflows</span>
+              <button type="button" class="on-cert-copy-btn optic-copy-btn"
+                data-copy="OpenAI Academy Build with AI: Codex (Credential ID: 203789885)" data-copy-label="Codex ID">
+                <span class="optic-btn-label">ID: 203789885</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="on-cert-cell">
+            <div>
+              <div class="on-cert-top">
+                <span class="on-cert-issuer">OpenAI Academy</span>
+                <span class="on-cert-period">Dec 2026 to Jun 2027</span>
+              </div>
+              <h4 class="on-cert-title">Apply AI at Work Pathway Completion</h4>
+              <p class="on-cert-desc">
+                Completed the AI Foundations, Applied AI, and Agents &amp; Workflows courses covering prompt design
+                and structured output checks (80%+ score).
+              </p>
+            </div>
+            <div class="on-cert-foot">
+              <span>AI Agents · Workflow Automation</span>
+              <button type="button" class="on-cert-copy-btn optic-copy-btn"
+                data-copy="OpenAI Academy Apply AI at Work Pathway (Credential ID: 203766348)"
+                data-copy-label="Apply AI ID">
+                <span class="optic-btn-label">ID: 203766348</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="on-cert-cell">
+            <div>
+              <div class="on-cert-top">
+                <span class="on-cert-issuer">Google for Education</span>
+                <span class="on-cert-period">Sep 2026 to Sep 2029</span>
+              </div>
+              <h4 class="on-cert-title">Gemini Certified Student (University)</h4>
+              <p class="on-cert-desc">
+                Credential validating prompt design, applied reasoning, and responsible Google Gemini usage
+                in coursework and software development.
+              </p>
+            </div>
+            <div class="on-cert-foot">
+              <span>Google Gemini · Prompt Engineering</span>
+              <button type="button" class="on-cert-copy-btn optic-copy-btn"
+                data-copy="Google for Education: Gemini Certified Student (Valid Sep 2026 to Sep 2029)"
+                data-copy-label="Gemini Cert">
+                <span class="optic-btn-label">VALID 2026 TO 2029</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="on-cert-cell">
+            <div>
+              <div class="on-cert-top">
+                <span class="on-cert-issuer">FranklinCovey · IPB University</span>
+                <span class="on-cert-period">Aug 2024</span>
+              </div>
+              <h4 class="on-cert-title">The 7 Habits of Highly Effective Students</h4>
+              <p class="on-cert-desc">
+                45-hour leadership and personal effectiveness program by FranklinCovey Education and Dunamis,
+                graduating with an <strong>“Excellent” predicate (91.9 / 100)</strong>.
+              </p>
+            </div>
+            <div class="on-cert-foot">
+              <span>Leadership · Teamwork · Q2 Execution</span>
+              <button type="button" class="on-cert-copy-btn optic-copy-btn"
+                data-copy="FranklinCovey and IPB: 7 Habits (Excellent 91.9/100, Credential ID: P224070440)"
+                data-copy-label="FranklinCovey ID">
+                <span class="optic-btn-label">ID: P224070440</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="on-volunteer-bar" aria-label="Community Volunteering">
+          <div class="on-volunteer-label">
+            <span>VOLUNTEERING · MAR TO MAY 2026</span>
+            <strong>Student Volunteer, IPB University</strong>
+          </div>
+          <p>
+            Helped organize community outreach and charity visits with IPB Software Engineering Technology classmates at
+            <strong>Panti Asuhan PYI Heulang, Bogor</strong>, running interactive sessions on digital literacy and
+            responsible gaming alongside social aid distribution.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PART 04: 7-CARD SYMMETRICAL FANNED SHOWCASE DECK + CONCAVE GOLD GLOW
+         ==================================================================== -->
+    <section id="on-showcase-fan" class="os-socials-section light-canvas" data-nav-tone="light"
+      aria-labelledby="on-fan-heading">
+      <div class="container os-socials-inner">
+        <span class="os-hobby-cycler" aria-hidden="true">
+          <svg class="os-hobby-icon is-active" viewBox="0 0 36 36" fill="none">
+            <path d="M13 11L6 18L13 25M23 11L30 18L23 25" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="20.5" y1="8.5" x2="15.5" y2="27.5" stroke="#EF4444" stroke-width="1.9" />
+          </svg>
+          <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+            <path d="M18 5L28 19L22 25H14L8 19L18 5Z" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="18" cy="17.5" r="2.2" fill="#EF4444" />
+          </svg>
+          <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+            <path d="M11 7H25V15C25 19.5 21.8 23 18 23C14.2 23 11 19.5 11 15V7Z" stroke="currentColor" stroke-width="1.8" />
+            <line x1="12" y1="29" x2="24" y2="29" stroke="#FACC15" stroke-width="2.4" />
+          </svg>
+          <svg class="os-hobby-icon" viewBox="0 0 36 36" fill="none">
+            <path d="M4 14C10 9.5 26 9.5 32 14V22C26 25.5 10 25.5 4 22V14Z" stroke="currentColor" stroke-width="1.8" />
+            <rect x="8.5" y="16.2" width="19" height="3.6" rx="1.8" fill="#EF4444" />
+          </svg>
+        </span>
+
+        <h2 id="on-fan-heading" class="os-socials-title">
+          <span class="os-socials-sans">SHIPPED</span>
+          <span class="os-socials-serif">ACROSS STACKS</span>
+        </h2>
+
+        <span class="mobile-swipe-hint" aria-hidden="true">SWIPE TO BROWSE ALL 7 PROJECTS →</span>
+
+        <div class="os-fan-7" role="list" aria-label="Seven featured On Screen projects">
+          <button type="button" class="os-fan-card" data-fan="-3" data-work-id="porsche" role="listitem"
+            aria-label="Inspect Porsche Experience">
+            <img src="./foto/projects/porsche.png" width="320" height="200" alt="Porsche Experience" loading="lazy" />
+          </button>
+          <button type="button" class="os-fan-card" data-fan="-2" data-work-id="soundsense" role="listitem"
+            aria-label="Inspect SoundSense">
+            <img src="./foto/projects/soundsense.png" width="320" height="200" alt="SoundSense" loading="lazy" />
+          </button>
+          <button type="button" class="os-fan-card" data-fan="-1" data-work-id="tactica" role="listitem"
+            aria-label="Inspect Tactica v2.0">
+            <img src="./foto/projects/tactica.png" width="320" height="200" alt="Tactica v2.0" loading="lazy" />
+          </button>
+          <button type="button" class="os-fan-card" data-fan="0" data-work-id="skynusa" role="listitem"
+            aria-label="Inspect SkyNusa">
+            <img src="./foto/projects/skynusa.png" width="320" height="200" alt="SkyNusa" loading="lazy" />
+          </button>
+          <button type="button" class="os-fan-card" data-fan="1" data-work-id="reservaseat" role="listitem"
+            aria-label="Inspect ReservaSeat">
+            <img src="./foto/projects/reservaseat.png" width="320" height="200" alt="ReservaSeat" loading="lazy" />
+          </button>
+          <button type="button" class="os-fan-card" data-fan="2" data-work-id="traceai" role="listitem"
+            aria-label="Inspect TraceAI">
+            <img src="./foto/projects/traceai.png" width="320" height="200" alt="TraceAI" loading="lazy" />
+          </button>
+          <button type="button" class="os-fan-card" data-fan="3" data-work-id="sudepi" role="listitem"
+            aria-label="Inspect SUDEPI">
+            <img src="./foto/projects/sudepi.png" width="320" height="200" alt="SUDEPI" loading="lazy" />
+          </button>
+        </div>
+
+        <p class="os-socials-sub">Explore code, designs &amp; beyond</p>
+
+        <nav class="os-socials-links" aria-label="Developer and portfolio links">
+          <a href="https://github.com/Mattazz44" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution" target="_blank"
+            rel="noopener noreferrer">LINKEDIN</a>
+          <a href="mailto:hasbinasutionahmadfauzi@gmail.com">EMAIL</a>
+          <a href="./photography.html">OFF SCREEN</a>
+          <a href="./index.html">HOME</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       PART 05: VISOR-GOLD FRAMED SCULPTED DARK FOOTER + 3D SVG CYCLOPS VISOR
+       ====================================================================== -->
+  <footer id="footer" class="os-masked-footer" data-nav-tone="dark" aria-labelledby="footer-heading">
+    <div class="os-footer-crown-bridge" aria-hidden="true"></div>
+
+    <div class="os-footer-shell">
+      <svg class="os-footer-topo" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-80 180 C240 60 520 340 860 190 C1140 70 1320 260 1540 160" stroke="#FACC15" stroke-width="1.2" fill="none" />
+        <path d="M-80 410 C310 290 610 560 980 390 C1230 280 1370 480 1540 370" stroke="#FACC15" stroke-width="1.2" fill="none" />
+        <path d="M-80 610 C280 510 640 690 1020 560 C1280 480 1410 620 1540 540" stroke="#FACC15" stroke-width="1.2" fill="none" />
+      </svg>
+
+      <div class="os-footer-inner">
+        <div class="os-footer-head">
+          <svg class="os-footer-sig" viewBox="36 0 236 222" aria-hidden="true">
+            <path id="on-footer-sig-path"
+              d="M 52,209 C 72,158 95,88 114,23 C 122,82 138,148 161,205 M 151,17 C 156,74 162,136 161,202 M 91,98 C 115,103 137,107 160,104 C 198,99 219,82 207,48 C 194,12 166,4 151,17 M 159,115 C 196,109 227,114 234,141 C 239,162 198,191 146,204 C 104,214 73,202 75,180 C 77,158 108,149 137,163 C 169,179 196,199 225,196 C 239,195 250,190 258,187" />
+          </svg>
+          <h2 id="footer-heading" class="os-footer-h2">
+            ALWAYS <span class="gold-serif">SHIPPING</span><br />THE <span class="gold-serif">CRAFT.</span>
+          </h2>
+        </div>
+
+        <div class="os-footer-stage">
+          <div class="os-footer-marquee" aria-hidden="true">
+            <div class="os-footer-marquee-track">
+              <div class="os-footer-marquee-chunk">
+                <span>SKYNUSA PWA</span>
+                <span>TACTICA V2.0</span>
+                <span>TRACEAI</span>
+                <span>IFEST 2026 FINALIST</span>
+                <span>SABAHBOGOR</span>
+                <span>OPENAI CODEX</span>
+              </div>
+              <div class="os-footer-marquee-chunk">
+                <span>SKYNUSA PWA</span>
+                <span>TACTICA V2.0</span>
+                <span>TRACEAI</span>
+                <span>IFEST 2026 FINALIST</span>
+                <span>SABAHBOGOR</span>
+                <span>OPENAI CODEX</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="os-footer-col">
+            <span class="footer-col-label">SECTIONS</span>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="#github-projects">GitHub Code (8)</a></li>
+              <li><a href="#figma-designs">Figma UI/UX (4)</a></li>
+              <li><a href="#honors-hall">Honors &amp; Certs (9)</a></li>
+              <li><a href="./photography.html" class="os-footer-gold-link">Off Screen 35mm ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="os-footer-center">
+            <button id="footer-visor-btn" type="button" class="footer-visor-btn" aria-pressed="false"
+              aria-label="Interactive 3D X-Men Cyclops Visor. Tilt or click to pulse ruby quartz lens.">
+              <div id="footer-visor-3d" class="footer-visor-3d">
+                <svg id="footer-visor-svg" class="footer-visor-svg" viewBox="0 0 420 240" fill="none"
+                  xmlns="http://www.w3.org/2000/svg" role="img"
+                  aria-label="3D Metallic Gold &amp; Ruby Quartz X-Men Cyclops Visor">
+                  <defs>
+                    <linearGradient id="vGoldTop" x1="0" y1="0" x2="1" y2="0.45">
+                      <stop offset="0%" stop-color="#854D0E" />
+                      <stop offset="18%" stop-color="#FACC15" />
+                      <stop offset="48%" stop-color="#FEF08A" />
+                      <stop offset="76%" stop-color="#EAB308" />
+                      <stop offset="100%" stop-color="#713F12" />
+                    </linearGradient>
+                    <linearGradient id="vGoldBody" x1="0.1" y1="0" x2="0.9" y2="1">
+                      <stop offset="0%" stop-color="#CA8A04" />
+                      <stop offset="32%" stop-color="#FACC15" />
+                      <stop offset="65%" stop-color="#D97706" />
+                      <stop offset="100%" stop-color="#78350F" />
+                    </linearGradient>
+                    <linearGradient id="vGoldRim" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#713F12" />
+                      <stop offset="25%" stop-color="#FDE047" />
+                      <stop offset="50%" stop-color="#FEF9C3" />
+                      <stop offset="75%" stop-color="#FACC15" />
+                      <stop offset="100%" stop-color="#713F12" />
+                    </linearGradient>
+                    <linearGradient id="vNavyMetal" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#23375E" />
+                      <stop offset="50%" stop-color="#111E38" />
+                      <stop offset="100%" stop-color="#070E1C" />
+                    </linearGradient>
+                    <linearGradient id="vRubyLens" x1="0" y1="0.5" x2="1" y2="0.5">
+                      <stop offset="0%" stop-color="#7F1D1D" />
+                      <stop offset="20%" stop-color="#DC2626" />
+                      <stop offset="50%" stop-color="#FF5B5B" />
+                      <stop offset="80%" stop-color="#DC2626" />
+                      <stop offset="100%" stop-color="#7F1D1D" />
+                    </linearGradient>
+                    <linearGradient id="vRubyCore" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#EF4444" stop-opacity="0" />
+                      <stop offset="25%" stop-color="#FCA5A5" stop-opacity="0.88" />
+                      <stop offset="50%" stop-color="#FFF1F2" stop-opacity="1" />
+                      <stop offset="75%" stop-color="#FCA5A5" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#EF4444" stop-opacity="0" />
+                    </linearGradient>
+                    <radialGradient id="vFloorGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.34" />
+                      <stop offset="55%" stop-color="#FACC15" stop-opacity="0.09" />
+                      <stop offset="100%" stop-color="#0A1428" stop-opacity="0" />
+                    </radialGradient>
+                    <filter id="vRubyBlur" x="-30%" y="-80%" width="160%" height="260%">
+                      <feGaussianBlur stdDeviation="8" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <clipPath id="vLensClip">
+                      <path
+                        d="M 86,104 C 138,94 282,94 334,104 C 344,106 346,120 334,124 C 282,134 138,134 86,124 C 74,120 76,106 86,104 Z" />
+                    </clipPath>
+                  </defs>
+
+                  <ellipse id="visor-floor-shadow" cx="210" cy="212" rx="146" ry="18" fill="url(#vFloorGlow)" />
+                  <g id="visor-depth-arms">
+                    <path d="M 46,96 L 94,66 L 116,74 L 64,122 Z" fill="url(#vNavyMetal)" stroke="#334E7D" stroke-width="1.2" />
+                    <path d="M 374,96 L 326,66 L 304,74 L 356,122 Z" fill="url(#vNavyMetal)" stroke="#334E7D" stroke-width="1.2" />
+                    <path d="M 30,96 C 30,84 44,78 58,82 L 66,136 C 48,140 32,132 30,118 Z" fill="url(#vGoldBody)" stroke="#FEF08A" stroke-opacity="0.45" stroke-width="1.1" />
+                    <path d="M 390,96 C 390,84 376,78 362,82 L 354,136 C 372,140 388,132 390,118 Z" fill="url(#vGoldBody)" stroke="#FEF08A" stroke-opacity="0.45" stroke-width="1.1" />
+                    <ellipse cx="45" cy="110" rx="8" ry="12" fill="#0B1325" stroke="#FACC15" stroke-width="1.4" />
+                    <ellipse cx="375" cy="110" rx="8" ry="12" fill="#0B1325" stroke="#FACC15" stroke-width="1.4" />
+                    <rect x="42" y="106" width="6" height="8" rx="2" fill="#EF4444" />
+                    <rect x="372" y="106" width="6" height="8" rx="2" fill="#EF4444" />
+                  </g>
+                  <g id="visor-main-chassis">
+                    <path d="M 52,130 C 110,152 162,158 186,158 C 198,158 202,148 210,148 C 218,148 222,158 234,158 C 258,158 310,152 368,130 L 358,144 C 302,164 256,169 232,169 C 220,169 216,159 210,159 C 204,159 200,169 188,169 C 164,169 118,164 62,144 Z" fill="#713F12" />
+                    <path d="M 50,92 C 118,64 302,64 370,92 C 378,96 378,128 368,134 C 312,154 258,160 234,160 C 222,160 218,148 210,148 C 202,148 198,160 186,160 C 162,160 108,154 52,134 C 42,128 42,96 50,92 Z" fill="url(#vGoldBody)" stroke="url(#vGoldRim)" stroke-width="1.8" />
+                    <path d="M 60,92 C 122,68 298,68 360,92 C 300,82 120,82 60,92 Z" fill="url(#vGoldTop)" opacity="0.92" />
+                    <path d="M 74,102 C 130,90 290,90 346,102 C 357,104 358,123 346,127 C 290,139 130,139 74,127 C 62,123 63,104 74,102 Z" fill="#060B17" stroke="#422006" stroke-width="2" />
+                  </g>
+                  <g id="visor-ruby-layer">
+                    <path d="M 86,104 C 138,94 282,94 334,104 C 344,106 346,120 334,124 C 282,134 138,134 86,124 C 74,120 76,106 86,104 Z" fill="url(#vRubyLens)" filter="url(#vRubyBlur)" />
+                    <g clip-path="url(#vLensClip)">
+                      <rect id="visor-core-beam" x="80" y="109" width="260" height="8" rx="4" fill="url(#vRubyCore)" />
+                      <path id="visor-specular-sweep" d="M 150,90 L 188,90 L 160,140 L 122,140 Z" fill="#FFFFFF" opacity="0.28" />
+                    </g>
+                    <ellipse id="visor-surge-flare" class="visor-surge-flare" cx="210" cy="114" rx="164" ry="11" fill="url(#vRubyCore)" opacity="0.32" filter="url(#vRubyBlur)" />
+                  </g>
+                </svg>
+              </div>
+              <span id="footer-visor-hint" class="footer-visor-hint">VISOR MK-90 · TILT OR TAP</span>
+            </button>
+
+            <a href="./document/CV_Ahmad_Fauzi_Hasbi_Nasution_Frontend_v2%20(1).pdf" download class="btn-gold">
+              <span>DOWNLOAD RESUME</span>
+              <span class="arrow-ico" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="os-footer-col os-footer-col--right">
+            <span class="footer-col-label">CONNECT</span>
+            <ul class="footer-links">
+              <li><a href="https://github.com/Mattazz44" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+              <li><a href="https://www.linkedin.com/in/ahmad-fauzi-hasbi-nasution" target="_blank"
+                  rel="noopener noreferrer">LinkedIn ↗</a></li>
+              <li><a href="mailto:hasbinasutionahmadfauzi@gmail.com">Email ↗</a></li>
+              <li><a href="https://wa.me/6285372817753" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="os-footer-wings">
+        <div class="os-footer-wing os-footer-wing--left">
+          <span>© 2026 AHMAD FAUZI HASBI NASUTION</span>
+        </div>
+        <div class="os-footer-wing os-footer-wing--right">
+          <a href="./index.html">HOME</a>
+          <a href="./photography.html">OFF SCREEN</a>
+          <button id="back-top-btn" type="button">BACK TO TOP ↑</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- EDITORIAL PROJECT INSPECT LIGHTBOX -->
+  <dialog id="on-lightbox" class="os-lightbox" aria-labelledby="on-lb-title">
+    <div class="os-lb-shell">
+      <header class="os-lb-head">
+        <div class="os-lb-head-left">
+          <span class="os-lb-visor-mark" aria-hidden="true"></span>
+          <span id="on-lb-slot" class="os-lb-slot">GITHUB ENGINEERING · 01 OF 12</span>
+        </div>
+        <div class="os-lb-head-right">
+          <span class="os-lb-kbd-hint" aria-hidden="true">← → NAVIGATE · ESC CLOSE</span>
+          <button id="on-lb-close" type="button" class="os-lb-close-btn" aria-label="Close project viewer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="os-lb-body">
+        <div id="on-lb-stage" class="os-lb-stage">
+          <span class="os-lb-corner os-lb-corner--tl" aria-hidden="true"></span>
+          <span class="os-lb-corner os-lb-corner--tr" aria-hidden="true"></span>
+          <span class="os-lb-corner os-lb-corner--bl" aria-hidden="true"></span>
+          <span class="os-lb-corner os-lb-corner--br" aria-hidden="true"></span>
+
+          <button id="on-lb-stage-prev" type="button" class="os-lb-stage-arrow os-lb-stage-arrow--prev"
+            aria-label="Previous work">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <img id="on-lb-img" src="" alt="" />
+
+          <button id="on-lb-stage-next" type="button" class="os-lb-stage-arrow os-lb-stage-arrow--next"
+            aria-label="Next work">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <aside class="os-lb-info">
+          <div class="os-lb-info-scroll">
+            <span id="on-lb-kind" class="os-lb-cat"></span>
+            <h2 id="on-lb-title" class="os-lb-title"></h2>
+
+            <dl class="os-lb-specs">
+              <div class="os-lb-spec-row">
+                <dt>STACK &amp; TIMELINE</dt>
+                <dd id="on-lb-meta" class="os-lb-exif"></dd>
+              </div>
+            </dl>
+
+            <p id="on-lb-desc" class="os-lb-story"></p>
+            <div id="on-lb-links" class="on-lb-links"></div>
+          </div>
+
+          <div class="os-lb-nav">
+            <button id="on-lb-prev" type="button" class="os-lb-btn" aria-label="Previous work">← Prev</button>
+            <span id="on-lb-counter" class="os-lb-counter" aria-live="polite">01 / 12</span>
+            <button id="on-lb-next" type="button" class="os-lb-btn" aria-label="Next work">Next →</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="optic-toast" class="optic-toast" role="status" aria-live="polite">
+    <span class="optic-toast-beam" aria-hidden="true"></span>
+    <span id="optic-toast-text">OPTIC COPIED!</span>
+  </div>
+
+  <!-- Official GSAP, ScrollTrigger & Lenis CDNs + Modular JS -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="./js/core.js"></script>
+  <script src="./js/background.js"></script>
+  <script src="./js/interactions.js"></script>
+  <script src="./js/section-animations.js"></script>
+  <script src="./js/on-screen.js"></script>
+</body>
+
+</html>
